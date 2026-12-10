@@ -1,0 +1,15 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['source_txt'] = 'Whitelist-E-Mail-Adresse';
+$wb['recipient_txt'] = 'Empfänger';
+$wb['active_txt'] = 'Aktiv';
+$wb['source_error_notempty'] = 'E-Mail-Adresse ist leer.';
+$wb['type_txt'] = 'Typ';
+$wb['limit_mailfilter_txt'] = 'Die maximale Anzahl an E-Mail-Filtern für Ihr Konto wurde erreicht.';
+$wb['limit_mail_wblist_txt'] = 'Die maximale Anzahl an White- oder Blacklist Einträgen für ihr Konto wurde erreicht.';
+$wb['mail_access_unique'] = 'Whitelist-E-Mail-Adresse wird bereits verwendet.';
+$wb['client_txt'] = 'Client';
+$wb['sender_txt'] = 'Sender';
+$wb['access_error_regex'] = 'Ungültige Zugriffsaktion. Erlaubt sind OK, REJECT, DUNNO, DISCARD, HOLD, DEFER, DEFER_IF_REJECT, DEFER_IF_PERMIT oder ein 4xx/5xx-Code, optional gefolgt von einer Zeile Text.';
+$wb['sender_whitelist_error'] = 'Whitelist-Einträge vom Typ Absender kann nur der Administrator anlegen.';
+$wb['source_error_regex'] = 'Ungültige Adresse: erlaubt sind eine E-Mail-Adresse, user@, @domain oder eine Domain, beim Typ Client ein Hostname oder eine IP-Adresse.';

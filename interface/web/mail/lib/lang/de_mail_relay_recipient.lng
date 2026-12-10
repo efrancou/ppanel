@@ -1,0 +1,11 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['source_txt'] = 'Relay-Empfänger';
+$wb['recipient_txt'] = 'Empfänger';
+$wb['active_txt'] = 'Aktiv';
+$wb['source_error_notempty'] = 'Adresse ist leer.';
+$wb['type_txt'] = 'Typ';
+$wb['limit_mailfilter_txt'] = 'Die maximale Anzahl an E-Mail-Filtern für Ihr Konto wurde erreicht.';
+$wb['source_error_regex'] = 'Der Relay-Empfänger muss eine E-Mail-Adresse oder @domain sein.';
+$wb['access_error_regex'] = 'Der Zugriffswert muss OK sein.';
+?>

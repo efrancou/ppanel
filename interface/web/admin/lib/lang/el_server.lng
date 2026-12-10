@@ -1,0 +1,18 @@
+<?php
+$wb['config_txt'] = 'Ρυθμίσεις';
+$wb['server_name_txt'] = 'Όνομα Server';
+$wb['mail_server_txt'] = 'Mailserver';
+$wb['web_server_txt'] = 'Webserver';
+$wb['dns_server_txt'] = 'DNS-Server';
+$wb['file_server_txt'] = 'Fileserver';
+$wb['db_server_txt'] = 'DB-Server';
+$wb['vserver_server_txt'] = 'VServer-Server';
+$wb['active_txt'] = 'Ενεργός';
+$wb['mirror_server_id_txt'] = 'Είναι mirror του Server';
+$wb['- None -'] = '- Κανενός -';
+$wb['proxy_server_txt'] = 'Proxy-Server';
+$wb['firewall_server_txt'] = 'Firewall-Server';
+$wb['xmpp_server_txt'] = 'XMPP Server';
+$wb['server_name_error_regex'] = 'Μη έγκυρο όνομα διακομιστή. Επιτρέπονται μόνο γράμματα, αριθμοί, κενά, παύλες, τελείες, κάτω παύλες και παρενθέσεις.';
+$wb['server_in_use_error'] = 'The server can not be deleted as long as websites, databases, mail domains, mailboxes, DNS zones, secondary DNS zones, XMPP domains or mirrors use it.';
+?>

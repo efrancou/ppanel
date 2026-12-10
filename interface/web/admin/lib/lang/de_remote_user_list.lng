@@ -1,0 +1,9 @@
+<?php
+$wb['list_head_txt'] = 'Entfernter Benutzer';
+$wb['list_desc_txt'] = 'Entfernten Benutzer hinzufügen';
+$wb['add_new_record_txt'] = 'Neuen Benutzer hinzufügen';
+$wb['parent_remote_userid_txt'] = 'Benutzer ID';
+$wb['username_txt'] = 'Benutzername';
+$wb['remote_api_notice_txt'] = 'Die Remote-API ist eine Administrator-API. Remote-Benutzer haben für die ihnen freigegebenen Funktionen dieselben Rechte wie der Administrator (Superuser). Geben Sie keine Remote-API-Zugangsdaten an Kunden oder Reseller weiter.';
+$wb['remote_api_disabled_txt'] = 'Die Remote-API ist deaktiviert. Um sie zu aktivieren, setzen Sie remote_api_allowed=yes in der Datei /usr/local/ispconfig/security/security_settings.ini auf dem Server, auf dem die ISPConfig-Oberfläche läuft.';
+?>

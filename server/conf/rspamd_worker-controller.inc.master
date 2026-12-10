@@ -1,0 +1,5 @@
+# Included from top-level .conf file
+
+count = 1;
+password = "<tmpl_var name='rspamd_password'>";
+static_dir = "${WWWDIR}";

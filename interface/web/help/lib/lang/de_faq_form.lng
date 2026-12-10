@@ -1,0 +1,9 @@
+<?php
+$wb['faq_faq_txt'] = 'Frequently Asked Questions';
+$wb['faq_question_txt'] = 'Frage';
+$wb['faq_answer_txt'] = 'Antwort';
+$wb['faq_section_txt'] = 'Kategorie';
+$wb['recipient_id_is_not_integer'] = 'Ungültiger Bereich.';
+$wb['subject_is_empty'] = 'Die Frage darf nicht leer sein.';
+$wb['message_is_empty'] = 'Die Antwort darf nicht leer sein.';
+?>

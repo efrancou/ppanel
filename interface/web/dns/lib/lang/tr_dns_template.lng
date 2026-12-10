@@ -1,0 +1,9 @@
+<?php
+$wb['name_txt'] = 'Ad';
+$wb['fields_txt'] = 'Alanlar';
+$wb['template_txt'] = 'Kalıp';
+$wb['visible_txt'] = 'Görünür';
+$wb['template_error_lines'] = 'The template contains invalid lines (unknown section, unknown setting or record with less than 5 columns): %s';
+$wb['name_error_empty'] = 'İsim boş.';
+$wb['dkim_domain_error'] = 'The field DKIM requires the field Domain.';
+?>

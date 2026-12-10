@@ -1,0 +1,24 @@
+<?php
+$wb['page_head_txt'] = 'Security check';
+$wb['page_desc_txt'] = 'Websites, users and settings with a known risk. ISPConfig does not change them automatically because they are an admin choice or left over from an older version. Review each item and change it when it is not needed.';
+$wb['ok_txt'] = 'OK';
+$wb['affected_txt'] = 'Affected:';
+$wb['reload_txt'] = 'Reload';
+$wb['php_fpm_tcp_txt'] = 'Websites with PHP-FPM over TCP';
+$wb['php_fpm_tcp_desc_txt'] = 'The PHP-FPM pool of these websites listens on a TCP port. Every local system user can connect to a TCP port. Enable "Use Socket For PHP-FPM" on the Options tab of these websites.';
+$wb['reseller_options_txt'] = 'Resellers can use the website options';
+$wb['reseller_options_desc_txt'] = 'The setting "Reseller can use the option-tab for websites" (System > Main Config > Sites) is enabled. These resellers can set paths and web server directives that also reach the websites of other clients on the same server. Enable it only when you trust all resellers.';
+$wb['remote_user_any_ip_txt'] = 'Remote users without address restriction';
+$wb['remote_user_any_ip_desc_txt'] = 'The remote API is enabled and these remote users can log in from any address. Enter the addresses of the systems that use the remote API in the remote user (System > Remote Users).';
+$wb['old_password_hash_txt'] = 'Users with an old password hash';
+$wb['old_password_hash_desc_txt'] = 'These panel or remote users have a password hash of an older ISPConfig version and can not log in. Set a new password (panel users: ispc user set-password &lt;username&gt;) or delete them.';
+$wb['orphaned_records_txt'] = 'Records of deleted websites';
+$wb['orphaned_records_desc_txt'] = 'These records belong to a website that no longer exists. Delete them in the panel under Sites.';
+$wb['orphaned_domain_txt'] = 'Domain';
+$wb['orphaned_shell_user_txt'] = 'Shell user';
+$wb['orphaned_ftp_user_txt'] = 'FTP user';
+$wb['old_hash_panel_user_txt'] = 'Panel user';
+$wb['old_hash_remote_user_txt'] = 'Remote user';
+$wb['private_slave_master_txt'] = 'Sekundäre Zonen von Kunden mit privatem primären Server';
+$wb['private_slave_master_desc_txt'] = 'Der primäre Server dieser sekundären Zonen ist eine private, Loopback- oder reservierte Adresse. Seit ISPConfig 3.3.3 können Kunden und Reseller solche Adressen nicht eingeben. Prüfen Sie, ob der Kunde Zonen von diesem Server übertragen darf, sonst löschen Sie die Zone oder ändern Sie die Adresse.';
+?>

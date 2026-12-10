@@ -1,0 +1,11 @@
+<?php
+$wb['action_txt'] = 'Acción';
+$wb['active_txt'] = 'Habilitado';
+$wb['data_txt'] = 'Dato';
+$wb['pattern_error_empty'] = 'La expresión regular está vacía.';
+$wb['pattern_txt'] = 'Patrón de expresión regular.';
+$wb['server_id_txt'] = 'Servidor';
+$wb['type_txt'] = 'Filtro';
+$wb['pattern_error_regex'] = 'The pattern must be one line without control characters.';
+$wb['data_error_regex'] = 'The data must be one line without control characters.';
+?>

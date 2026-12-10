@@ -1,0 +1,5 @@
+<?php
+$wb['description_txt'] = 'Popis';
+$wb['name_txt'] = 'Skupina';
+$wb['name_err'] = 'Skupina musí mít min. 1, max. 30 znaků.';
+$wb['name_error_regex'] = 'Invalid group name: use 1 to 64 letters, digits, spaces, _, - and .';

@@ -1,0 +1,11 @@
+<?php
+$wb['server_id_txt'] = 'Сервер';
+$wb['type_txt'] = 'Тип';
+$wb['pattern_txt'] = 'Шаблон<br>(Регулярное выражение)';
+$wb['data_txt'] = 'Дата';
+$wb['action_txt'] = 'Действие';
+$wb['active_txt'] = 'Активно';
+$wb['pattern_error_empty'] = 'Шаблон пустой.';
+$wb['pattern_error_regex'] = 'The pattern must be one line without control characters.';
+$wb['data_error_regex'] = 'The data must be one line without control characters.';
+?>

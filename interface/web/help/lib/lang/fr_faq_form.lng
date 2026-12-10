@@ -1,0 +1,9 @@
+<?php
+$wb['faq_faq_txt'] = 'Foire Aux Questions';
+$wb['faq_question_txt'] = 'Question';
+$wb['faq_answer_txt'] = 'Réponse';
+$wb['faq_section_txt'] = 'Section';
+$wb['recipient_id_is_not_integer'] = 'Invalid section.';
+$wb['subject_is_empty'] = 'The question can not be empty.';
+$wb['message_is_empty'] = 'The answer can not be empty.';
+?>

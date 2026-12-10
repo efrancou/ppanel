@@ -1,0 +1,11 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['source_txt'] = 'Destinatario Relay';
+$wb['recipient_txt'] = 'Destinatario';
+$wb['active_txt'] = 'Attivo';
+$wb['source_error_notempty'] = 'Indirizzo vuoto.';
+$wb['type_txt'] = 'tipo';
+$wb['limit_mailfilter_txt'] = 'Raggiunto numero massimo filtri emai per il tuo profilo.';
+$wb['source_error_regex'] = 'The relay recipient must be an email address or @domain.';
+$wb['access_error_regex'] = 'The access value must be OK.';
+?>

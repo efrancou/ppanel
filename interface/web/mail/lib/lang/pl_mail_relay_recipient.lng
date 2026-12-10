@@ -1,0 +1,11 @@
+<?php
+$wb['server_id_txt'] = 'Serwer';
+$wb['source_txt'] = 'Odbiora przekierowania';
+$wb['recipient_txt'] = 'Odbiorca';
+$wb['active_txt'] = 'Aktywny';
+$wb['source_error_notempty'] = 'Adres jest pusty.';
+$wb['type_txt'] = 'Typ';
+$wb['limit_mailfilter_txt'] = 'Maksymalna ilość filtrów e-mail dla Twojego konta została przekroczona.';
+$wb['source_error_regex'] = 'The relay recipient must be an email address or @domain.';
+$wb['access_error_regex'] = 'The access value must be OK.';
+?>

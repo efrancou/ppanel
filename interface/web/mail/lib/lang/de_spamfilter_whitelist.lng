@@ -1,0 +1,15 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['wb_txt'] = 'wb';
+$wb['rid_txt'] = 'Benutzer';
+$wb['email_txt'] = 'E-Mail-Adresse';
+$wb['priority_txt'] = 'Priorität';
+$wb['active_txt'] = 'Aktiv';
+$wb['limit_spamfilter_wblist_txt'] = 'Die maximale Anzahl an White- oder Blacklist Einträgen für Ihr Konto wurde erreicht.';
+$wb['10 - highest'] = '10 - höchste';
+$wb['5 - medium'] = '5 - normal';
+$wb['1 - lowest'] = '1 - niedrigste';
+$wb['no_spamfilter_user_perm'] = 'Sie haben keine Berechtigung für diesen Spamfilter Benutzer.';
+$wb['email_error_invalid'] = 'Ungültige E-Mail-Adresse.';
+$wb['email_error_notempty'] = 'Die E-Mail-Adresse darf nicht leer sein.';
+?>

@@ -1,0 +1,15 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['source_txt'] = 'Lista bianca indirizzi';
+$wb['recipient_txt'] = 'Destinatario';
+$wb['active_txt'] = 'Attivo';
+$wb['source_error_notempty'] = 'Indirizzo vuoto.';
+$wb['type_txt'] = 'Tipo';
+$wb['limit_mailfilter_txt'] = 'Hai raggiunto il limite massimo di filtri mail per il tuo profilo.';
+$wb['limit_mail_wblist_txt'] = 'Hai raggiunto il limite massimo di liste bianche / nere mail per il tuo profilo.';
+$wb['mail_access_unique'] = 'Indirizzo lista bianca già in uso.';
+$wb['client_txt'] = 'Cliente';
+$wb['sender_txt'] = 'Mittente';
+$wb['access_error_regex'] = 'Invalid access action. Allowed are OK, REJECT, DUNNO, DISCARD, HOLD, DEFER, DEFER_IF_REJECT, DEFER_IF_PERMIT or a 4xx/5xx code, optionally followed by one line of text.';
+$wb['sender_whitelist_error'] = 'Sender whitelist entries can only be added by the administrator.';
+$wb['source_error_regex'] = 'Invalid address: use an email address, user@, @domain or a domain, for the type client a host name or IP address.';

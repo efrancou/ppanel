@@ -1,0 +1,9 @@
+<?php
+$wb['list_head_txt'] = 'Удаленные пользователи';
+$wb['list_desc_txt'] = '';
+$wb['add_new_record_txt'] = 'Добавить нового пользователя';
+$wb['parent_remote_userid_txt'] = 'ID';
+$wb['username_txt'] = 'Логин';
+$wb['remote_api_notice_txt'] = 'The remote API is an administrator API. Remote users have the same permissions as the administrator (superuser) for the functions enabled for them. Do not give remote API logins to clients or resellers.';
+$wb['remote_api_disabled_txt'] = 'The remote API is disabled. To enable it, set remote_api_allowed=yes in the file /usr/local/ispconfig/security/security_settings.ini on the server that runs the ISPConfig interface.';
+?>

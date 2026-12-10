@@ -1,0 +1,4 @@
+<?php
+$wb['faq_section_name_txt'] = 'Име на секцията';
+$wb['faq_section_name_is_empty'] = 'The section name can not be empty.';
+?>

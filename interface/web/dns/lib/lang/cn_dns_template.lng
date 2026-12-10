@@ -1,0 +1,10 @@
+<?php
+$wb['name_txt'] = '名称';
+$wb['fields_txt'] = '字段';
+$wb['template_txt'] = '模板';
+$wb['visible_txt'] = '可见';
+$wb['placeholder_txt'] = '占位符';
+$wb['template_error_lines'] = 'The template contains invalid lines (unknown section, unknown setting or record with less than 5 columns): %s';
+$wb['name_error_empty'] = '名称为空。';
+$wb['dkim_domain_error'] = 'The field DKIM requires the field Domain.';
+?>

@@ -1,0 +1,34 @@
+<?php
+$wb['server_id_txt'] = 'Servidor';
+$wb['client_id_txt'] = 'Cliente';
+$wb['name_txt'] = 'Nome da versão PHP';
+$wb['Name'] = 'Nome';
+$wb['FastCGI Settings'] = 'Configurações FastCGI';
+$wb['PHP-FPM Settings'] = 'Configurações PHP-FPM';
+$wb['Additional PHP Versions'] = 'Versões adicionais PHP';
+$wb['Form to edit additional PHP versions'] = 'Editar verões adicionais PHP';
+$wb['server_php_name_error_empty'] = 'O campo nome está vazio.';
+$wb['php_fastcgi_binary_txt'] = 'Caminho do binário do FastCGI';
+$wb['php_fastcgi_ini_dir_txt'] = 'Diretório PHP.ini';
+$wb['php_fpm_init_script_txt'] = 'PHP-FPM Systemd service';
+$wb['php_fpm_ini_dir_txt'] = 'Caminho do diretório PHP.ini';
+$wb['php_fpm_pool_dir_txt'] = 'Caminho do diretório da pool PHP-FPM';
+$wb['php_fpm_socket_dir_txt'] = 'PHP-FPM socket directory';
+$wb['active_txt'] = 'Ativo';
+$wb['php_in_use_error'] = 'Esta versão PHP está em uso.';
+$wb['php_name_in_use_error'] = 'O nome não pode ser modificado.';
+$wb['PHP Sort Priority'] = 'Priority';
+$wb['sortprio_txt'] = 'Priority';
+$wb['sortprio_long_txt'] = 'Priority of PHP version in the PHP version select box<br>Default PHP has prio 0 if enabled<br>Lower value is higher priority';
+$wb['PHP-CLI settings'] = 'PHP-CLI settings';
+$wb['php_cli_binary_txt'] = 'Path to the PHP CLI binary';
+$wb['tooltip_php_cli_binary_txt'] = 'Path to the PHP CLI binary including the filename';
+$wb['php_jk_section_txt'] = 'PHP Jailkit section';
+$wb['tooltip_php_jk_section_txt'] = 'Identifier of the PHP version in your jk_init.ini (without square brackets).';
+$wb['php_cli_jk_section_error_regex'] = 'Invalid Jailkit chroot section';
+$wb['php_cli_binary_error_regex'] = 'Invalid path to PHP cli binary';
+$wb['php_cli_binary_empty'] = 'PHP CLI binary field must not be empty';
+$wb['php_cli_jk_section_empty'] = 'PHP Jailkit section field must not be empty';
+$wb['php_path_error_regex'] = 'Invalid path.';
+$wb['php_fpm_init_script_error_regex'] = 'Invalid PHP-FPM service name.';
+?>

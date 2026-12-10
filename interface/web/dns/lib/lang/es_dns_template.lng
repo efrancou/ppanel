@@ -1,0 +1,10 @@
+<?php
+$wb['fields_txt'] = 'Campos';
+$wb['name_txt'] = 'Nombre';
+$wb['template_txt'] = 'Plantilla';
+$wb['visible_txt'] = 'Visible';
+$wb['placeholder_txt'] = 'Placeholder';
+$wb['template_error_lines'] = 'The template contains invalid lines (unknown section, unknown setting or record with less than 5 columns): %s';
+$wb['name_error_empty'] = 'El nombre está vacío.';
+$wb['dkim_domain_error'] = 'The field DKIM requires the field Domain.';
+?>

@@ -1,0 +1,27 @@
+<div class='page-header'>
+	<h1><tmpl_var name="page_head_txt"></h1>
+</div>
+<p><tmpl_var name="page_desc_txt"></p>
+
+<tmpl_loop name="checks">
+	<p class="fieldset-legend">{tmpl_var name='title'}</p>
+	<p>{tmpl_var name='description'}</p>
+	<tmpl_if name="ok">
+		<div class="alert alert-success">{tmpl_var name='ok_txt'}</div>
+	<tmpl_else>
+		<div class="alert alert-warning">
+			{tmpl_var name='affected_txt'}
+			<ul>
+				<tmpl_loop name="items">
+					<li>{tmpl_var name='name' escape='html'}</li>
+				</tmpl_loop>
+			</ul>
+		</div>
+	</tmpl_if>
+</tmpl_loop>
+
+<div class="clear">
+	<div class="right">
+		<button class="btn btn-default formbutton-default" type="button" data-load-content="tools/security_check.php">{tmpl_var name='reload_txt'}</button>
+	</div>
+</div>

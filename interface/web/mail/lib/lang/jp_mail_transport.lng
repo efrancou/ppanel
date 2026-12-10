@@ -1,0 +1,15 @@
+<?php
+$wb['server_id_txt'] = 'サーバー';
+$wb['domain_txt'] = 'ドメイン';
+$wb['destination_txt'] = '配送先';
+$wb['type_txt'] = '種別';
+$wb['mx_txt'] = 'MXルックアップを行わない';
+$wb['sort_order_txt'] = '並び順';
+$wb['active_txt'] = '有効';
+$wb['limit_mailrouting_txt'] = 'The max. number of routes for your account is reached. / メールの配送ルート作成上限に達しました。';
+$wb['transport_txt'] = 'トランスポート';
+$wb['domain_error_unique'] = 'A mail transport for this Domain already exists on this server. / このドメインのメールトランスポート設定は既に存在します。';
+$wb['domain_error_owner'] = 'The domain must be one of your domains or a subdomain of it.';
+$wb['domain_is_maildomain'] = 'The Domain is already set as a E-Mail Domain. / このドメインは既にメールドメインとして設定されています。';
+$wb['transport_error_format'] = 'The destination is not valid for this type: a host name or IP address, optionally in brackets and with :port, a one-line text for the type error, nothing for the type null.';
+$wb['transport_error_custom'] = 'Only the administrator can use the type custom.';

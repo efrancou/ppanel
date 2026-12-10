@@ -1,0 +1,14 @@
+<?php
+$wb['User Settings'] = 'Настройки пользователя';
+$wb['Settings'] = 'Параметры';
+$wb['ISPConfig Tools'] = 'Инструменты ISPConfig';
+$wb['Password and Language'] = 'Пароли и языки';
+$wb['ispconfig_tools_note'] = 'TЭтот модуль позволяет сменить пароль, язык и начать синхронизацию DNS-записей.';
+$wb['Resync'] = 'Ресинхронизация';
+$wb['Sync Tools'] = 'Инструменты синхронизации';
+$wb['Import'] = 'Импорт';
+$wb['ISPConfig 3 mail'] = 'Почта ISPConfig 3';
+$wb['Interface'] = 'Интерфейс';
+$wb['Security'] = 'Security';
+$wb['Security check'] = 'Security check';
+?>
