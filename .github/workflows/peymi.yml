@@ -1,0 +1,51 @@
+name: peymi
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Traer la rama upstream
+        run: git fetch origin upstream:upstream || echo "La rama upstream todavía no existe en origin."
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: none
+
+      - name: php -l (archivos de Peymi y parches)
+        run: |
+          set -e
+          patched=$(grep -v '^#' peymi/patches/files.txt | grep '\.php$' || true)
+          files=$( { git ls-files | grep -E '^(peymi/|interface/web/pm[a-z]*/|interface/web/themes/peymi/|server/plugins-available/peymi_|server/lib/classes/cron\.d/9..-peymi-).*\.php$' || true; echo "$patched"; } | grep . | sort -u)
+          for f in $files; do php -l "$f" >/dev/null; done
+          echo "Revisados: $(echo "$files" | grep -c . || true) archivos"
+
+      - name: Cambios al núcleo registrados
+        run: |
+          python3 -I peymi/tools/check-core-diff.py || rc=$?
+          if [ "${rc:-0}" = 2 ]; then echo "::warning::Sin rama upstream: se omite el control (falta la Fase 0)."; exit 0; fi
+          exit ${rc:-0}
+
+      - name: Deriva de plantillas del tema
+        run: python3 -I peymi/tools/template-drift.py --diff
+
+      - name: Versión del tema
+        run: bash peymi/tools/check-theme-version.sh
+
+      - name: Catálogo de pantallas
+        run: python3 -I peymi/preview-tools/build_preview.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ispconfig-ui-demo
+          path: ispconfig-ui-demo/
+          retention-days: 14
