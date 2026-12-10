@@ -49,7 +49,7 @@ peymi/tools/sync-upstream.sh --tarball ~/Downloads/ispconfig3-3.3.4.tar.gz 3.3.4
 
 El script actualiza `upstream`, hace el merge en `sync/<versión>`, corre los controles y deja el informe en `peymi/sync-reports/`. Después:
 
-1. Si hay conflictos, sólo pueden estar en los parches: resolverlos con `patches/README.md` a mano.
+1. Si hay conflictos, sólo pueden estar en los parches: resolverlos con `patches/README.md`, hacer `git commit` y correr `sync-upstream.sh --checks <versión>`.
 2. Si `template-drift` informa cambios, llevarlos al tema y correr `template-drift.py --update`.
 3. Si cambió la versión mayor.menor, actualizar `themes/peymi/ispconfig_version`.
 4. Hacer una prueba en una VM: instalación limpia, ppanel, `update.php`. El tema tiene que seguir activo y los módulos `pm*` visibles.

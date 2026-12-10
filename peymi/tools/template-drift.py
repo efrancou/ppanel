@@ -35,7 +35,10 @@ def git(*args: str, check: bool = True) -> str:
     return r.stdout
 
 
-def blob(ref: str, path: str) -> str | None:
+def blob(ref: str | None, path: str) -> str | None:
+    """Blob de git del archivo: en el commit `ref`, o en el disco si ref es None."""
+    if ref is None:
+        return git('hash-object', '--', path).strip() if (ROOT / path).is_file() else None
     out = git('rev-parse', '--verify', '--quiet', f'{ref}:{path}', check=False).strip()
     return out or None
 
@@ -48,14 +51,17 @@ def original_for(rel: str) -> list[str]:
     return cands
 
 
-def overrides(ref: str) -> list[str]:
+def overrides(ref: str | None) -> list[str]:
+    if ref is None:
+        base = ROOT / THEME
+        return sorted(str(p.relative_to(base)) for p in base.rglob('*.htm*') if p.is_file()) if base.is_dir() else []
     out = git('ls-tree', '-r', '--name-only', ref, '--', THEME, check=False)
     return sorted(p[len(THEME) + 1:] for p in out.splitlines() if p.endswith(('.htm', '.html')))
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--ref', default='HEAD', help='commit a revisar (por defecto HEAD)')
+    ap.add_argument('--ref', default=None, help='commit a revisar (por defecto: los archivos del disco)')
     ap.add_argument('--update', action='store_true', help='reescribir baseline.json con los originales actuales')
     ap.add_argument('--diff', action='store_true', help='mostrar el diff de upstream de cada plantilla con deriva')
     a = ap.parse_args()
@@ -73,7 +79,7 @@ def main() -> int:
                     new[rel] = {'original': cand, 'blob': b}
                     break
         data = {'_doc': 'Generado por peymi/tools/template-drift.py --update. No editar a mano.',
-                'commit': git('rev-parse', a.ref).strip(), 'templates': new}
+                'commit': git('rev-parse', a.ref or 'HEAD').strip(), 'templates': new}
         BASELINE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         own = [r for r in found if r not in new]
         print(f'[template-drift] baseline actualizado: {len(new)} plantillas reemplazadas, {len(own)} propias.')

@@ -3,6 +3,7 @@
 #
 #   peymi/tools/sync-upstream.sh <ref>                       # trae <ref> (tag o commit) del remoto «upstream»
 #   peymi/tools/sync-upstream.sh --tarball <archivo> <etiqueta>   # importa un .tar.gz descargado a mano
+#   peymi/tools/sync-upstream.sh --checks <etiqueta>          # sólo controles + informe (tras resolver conflictos)
 #
 # Pasos:
 #   1. Actualiza la rama «upstream» (espejo exacto de ISPConfig; nunca se edita a mano).
@@ -21,10 +22,13 @@ cd "$ROOT"
 
 die() { echo "[sync-upstream] $*" >&2; exit 1; }
 
-[[ -z "$(git status --porcelain)" ]] || die "Hay cambios sin commitear. Guardalos antes de sincronizar."
+[[ -z "$(git status --porcelain)" ]] || die "Hay cambios sin commitear. Guardalos antes de sincronizar (o terminá el merge con git commit)."
 
 MODE=fetch
-if [[ "${1:-}" == "--tarball" ]]; then
+if [[ "${1:-}" == "--checks" ]]; then
+  MODE=checks; LABEL="${2:-}"
+  [[ -n "$LABEL" ]] || die "Uso: $0 --checks <etiqueta>"
+elif [[ "${1:-}" == "--tarball" ]]; then
   MODE=tarball
   TARBALL="${2:-}"; LABEL="${3:-}"
   [[ -f "$TARBALL" && -n "$LABEL" ]] || die "Uso: $0 --tarball <archivo.tar.gz> <etiqueta>"
@@ -36,6 +40,36 @@ fi
 [[ "$LABEL" =~ ^[A-Za-z0-9._-]+$ ]] || die "Etiqueta inválida: $LABEL"
 
 SYNC_BRANCH="sync/$LABEL"
+REPORT_DIR="peymi/sync-reports"
+REPORT="$REPORT_DIR/$LABEL.md"
+
+run_checks() {
+  local FAIL=0
+  run() { local title="$1"; shift; { echo; echo "## $title"; echo; echo '```'; } >> "$REPORT"
+          if "$@" >> "$REPORT" 2>&1; then echo '```' >> "$REPORT"; else echo '```' >> "$REPORT"; echo "**Requiere atención.**" >> "$REPORT"; FAIL=1; fi; }
+  run "Cambios al núcleo" python3 -I peymi/tools/check-core-diff.py
+  run "Deriva de plantillas del tema" python3 -I peymi/tools/template-drift.py --diff
+  run "Versión del tema" bash peymi/tools/check-theme-version.sh
+  if command -v php >/dev/null; then
+    run "php -l (archivos cambiados)" bash -c 'git diff --name-only --diff-filter=AM main HEAD -- "*.php" | while read -r f; do php -l "$f" >/dev/null 2>&1 || echo "ERROR $f"; done | (! grep .)'
+  fi
+  git add "$REPORT"
+  git commit --quiet -m "sync: informe de ISPConfig $LABEL"
+  echo "[sync-upstream] Informe: $REPORT"
+  if [[ $FAIL == 0 ]]; then echo "[sync-upstream] Todo en orden. Pusheá $SYNC_BRANCH y abrí el PR."
+  else echo "[sync-upstream] Hay puntos a revisar en el informe antes del PR."; fi
+}
+
+if [[ "$MODE" == checks ]]; then
+  [[ "$(git branch --show-current)" == "$SYNC_BRANCH" ]] || die "Corré --checks desde la rama $SYNC_BRANCH."
+  mkdir -p "$REPORT_DIR"
+  { echo "# Sincronización con ISPConfig $LABEL"; echo; echo "- Fecha: $(date +%F)";
+    echo "- upstream: \`$(git rev-parse --short upstream)\`"; echo "- Rama: \`$SYNC_BRANCH\`";
+    echo "- Conflictos resueltos a mano: ver el commit de merge."; } > "$REPORT"
+  run_checks
+  exit 0
+fi
+
 git show-ref --verify --quiet "refs/heads/$SYNC_BRANCH" && die "Ya existe la rama $SYNC_BRANCH."
 
 # ---------------------------------------------------------------- 1. rama upstream
@@ -74,43 +108,16 @@ git switch --quiet -c "$SYNC_BRANCH" main
 MERGE_OK=1
 git merge --no-ff --no-edit -m "sync: incorporar ISPConfig $LABEL" upstream || MERGE_OK=0
 
-REPORT_DIR="peymi/sync-reports"; mkdir -p "$REPORT_DIR"
-REPORT="$REPORT_DIR/$LABEL.md"
-{
-  echo "# Sincronización con ISPConfig $LABEL"
-  echo
-  echo "- Fecha: $(date +%F)"
-  echo "- upstream: \`$(git rev-parse --short upstream)\`"
-  echo "- Rama: \`$SYNC_BRANCH\`"
-  echo
-  if [[ $MERGE_OK == 0 ]]; then
-    echo "## Conflictos"
-    echo
-    echo "El merge quedó a medias. Resolvé estos archivos, \`git commit\`, y volvé a correr los controles:"
-    echo
-    git diff --name-only --diff-filter=U | sed 's/^/- /'
-  fi
-} > "$REPORT"
-
 if [[ $MERGE_OK == 0 ]]; then
-  cat "$REPORT"
-  die "Merge con conflictos (informe en $REPORT, sin commitear)."
+  echo
+  echo "[sync-upstream] El merge quedó a medias. Archivos en conflicto (deberían ser sólo parches registrados):"
+  git diff --name-only --diff-filter=U | sed 's/^/  - /'
+  echo "Resolvelos con peymi/patches/README.md, hacé git commit y corré: $0 --checks $LABEL"
+  exit 1
 fi
 
 # ---------------------------------------------------------------- 3. controles
-FAIL=0
-run() { local title="$1"; shift; { echo; echo "## $title"; echo; echo '```'; } >> "$REPORT"
-        if "$@" >> "$REPORT" 2>&1; then echo '```' >> "$REPORT"; else echo '```' >> "$REPORT"; echo "**Requiere atención.**" >> "$REPORT"; FAIL=1; fi; }
-
-run "Cambios al núcleo" python3 -I peymi/tools/check-core-diff.py
-run "Deriva de plantillas del tema" python3 -I peymi/tools/template-drift.py --diff
-run "Versión del tema" bash peymi/tools/check-theme-version.sh
-if command -v php >/dev/null; then
-  run "php -l (archivos cambiados)" bash -c 'git diff --name-only --diff-filter=AM HEAD^1 HEAD -- "*.php" | while read -r f; do php -l "$f" >/dev/null || echo "ERROR $f"; done | (! grep .)'
-fi
-
-git add "$REPORT"
-git commit --quiet -m "sync: informe de ISPConfig $LABEL"
-echo "[sync-upstream] Informe: $REPORT"
-[[ $FAIL == 0 ]] && echo "[sync-upstream] Todo en orden. Pusheá $SYNC_BRANCH y abrí el PR." \
-                 || echo "[sync-upstream] Hay puntos a revisar en el informe antes del PR."
+mkdir -p "$REPORT_DIR"
+{ echo "# Sincronización con ISPConfig $LABEL"; echo; echo "- Fecha: $(date +%F)"
+  echo "- upstream: \`$(git rev-parse --short upstream)\`"; echo "- Rama: \`$SYNC_BRANCH\`"; } > "$REPORT"
+run_checks
