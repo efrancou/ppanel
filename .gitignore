@@ -1,3 +1,8 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# Demo generada por peymi/preview-tools (se publica como artefacto de CI)
+/ispconfig-ui-demo/
+/ispconfig-ui-demo.zip
+/ispconfig-ui-demo.zip.sha256

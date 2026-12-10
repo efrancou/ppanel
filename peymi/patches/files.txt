@@ -1,0 +1,3 @@
+# Archivos del núcleo de ISPConfig que Peymi modifica (parches registrados).
+# Una ruta por línea. Cada una tiene que estar explicada en peymi/patches/README.md.
+# Mantener esta lista lo más corta posible.
