@@ -69,3 +69,11 @@ Temporary Items
 sync_config.jsonc
 # security sensitive internal files, never commit
 /internal/
+
+# --- Peymi (parche P0, ver peymi/patches/README.md) ---
+.DS_Store
+__pycache__/
+*.pyc
+/ispconfig-ui-demo/
+/ispconfig-ui-demo.zip
+/ispconfig-ui-demo.zip.sha256

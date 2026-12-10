@@ -1,0 +1,38 @@
+# Rutas que pertenecen a Peymi (no existen en ISPConfig upstream).
+# Una ruta por línea, en formato glob relativo a la raíz del repo.
+# `**` abarca subcarpetas. Las líneas que empiezan con # se ignoran.
+#
+# Cualquier archivo modificado respecto de upstream que NO coincida con estas
+# rutas tiene que figurar en peymi/patches/files.txt; si no, la CI falla.
+
+# Capa Peymi: herramientas, documentación y metadatos
+peymi/**
+.github/**
+CHANGELOG-PEYMI.md
+
+# Tema
+interface/web/themes/peymi/**
+
+# Módulos de interfaz (prefijo pm)
+interface/web/pm*/**
+
+# Extensiones de módulos existentes por drop-in
+interface/web/*/lib/menu.d/peymi*
+interface/web/*/lib/plugin.d/peymi*
+interface/web/*/lib/classes/remote.d/pm*
+interface/web/client/lib/limits.d/peymi*
+interface/web/dashboard/dashlets/peymi*
+interface/web/dashboard/dashlets/templates/peymi*
+interface/web/js/js.d/peymi*
+interface/lib/plugins/peymi*
+interface/lib/lang/custom/**
+interface/web/*/lib/lang/custom/**
+
+# Servidor
+server/plugins-available/peymi_*
+server/mods-available/peymi_*
+server/lib/classes/cron.d/9??-peymi-*
+server/conf-custom/**
+
+# Extensiones ISPConfig propias
+extensions/peymi-*/**
