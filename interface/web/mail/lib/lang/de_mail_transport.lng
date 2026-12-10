@@ -1,0 +1,14 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['domain_txt'] = 'Domain';
+$wb['destination_txt'] = 'Ziel';
+$wb['type_txt'] = 'Typ';
+$wb['mx_txt'] = 'Kein MX-Lookup';
+$wb['sort_order_txt'] = 'Sortiert nach';
+$wb['active_txt'] = 'Aktiv';
+$wb['limit_mailrouting_txt'] = 'Die maximale Anzahl an E-Mail-Routen für Ihr Konto wurde erreicht.';
+$wb['transport_txt'] = 'Transport';
+$wb['domain_error_unique'] = 'Ein Mail-Transport für diese Domain existiert bereits auf diesem Server.';
+$wb['domain_error_owner'] = 'Die Domain muss eine Ihrer Domains oder eine Subdomain davon sein.';
+$wb['transport_error_format'] = 'Das Ziel passt nicht zum Typ: ein Hostname oder eine IP-Adresse, optional in eckigen Klammern und mit :Port, ein einzeiliger Text für den Typ error, nichts für den Typ null.';
+$wb['transport_error_custom'] = 'Nur der Administrator kann den Typ custom verwenden.';

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>DNS RP · ISPConfig · Demo HTML</title><link rel="icon" href="../assets/theme/favicon/favicon.ico"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/fonts.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/ispconfig.css"><link rel="stylesheet" href="../assets/theme/stylesheets/themes/default/theme.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/font-awesome-4.7.0/css/font-awesome.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../assets/demo.css"></head>
+<body class="" data-page="dns--dns_rp_edit" data-module="dns" data-prefix="../">
+<a class="demo-skip" href="#pageContent">Ir al contenido</a>
+<div class="demo-banner"><div><strong>DEMO HTML</strong> · Datos ficticios · Las acciones se simulan en esta pestaña</div><a href="../catalogo.html">Catálogo completo</a></div>
+<div id="container"><div id="main-wrapper"><div id="inner-wrapper">
+<div class="clear demo-header"><a href="../index.html" id="logo" aria-label="ISPConfig · Inicio"><img src="../assets/theme/images/logo.png" srcset="../assets/theme/images/logo@2x.png 2x" width="200" height="65" alt="ISPConfig"></a>
+<div id="headerbar"><div class="demo-roles"><a href="../pages/login--index.html">Acceso</a><a href="../pages/mailuser--index.html">Usuario de correo</a><span class="demo-user">admin</span></div>
+<label class="sr-only" for="demo-search">Buscar pantallas y herramientas</label><input id="demo-search" type="search" class="form-control" placeholder="Buscar herramientas o pantallas…" autocomplete="off"><div id="demo-search-results" hidden></div></div></div>
+<div id="topnav-container"><nav id="main-navigation" class="btn-group btn-group-justified" aria-label="Módulos de ISPConfig"><a href="../pages/dashboard--dashboard.html" class="btn btn-default"><div class="icon icon-dashboard" aria-hidden="true"></div><div class="title">Inicio</div></a><a href="../pages/client--clients_list.html" class="btn btn-default"><div class="icon icon-client" aria-hidden="true"></div><div class="title">Clientes</div></a><a href="../pages/sites--web_vhost_domain_list.html" class="btn btn-default"><div class="icon icon-sites" aria-hidden="true"></div><div class="title">Sitios</div></a><a href="../pages/mail--mail_domain_list.html" class="btn btn-default"><div class="icon icon-mail" aria-hidden="true"></div><div class="title">Correo</div></a><a href="../pages/dns--dns_soa_list.html" class="btn btn-default active"><div class="icon icon-dns" aria-hidden="true"></div><div class="title">DNS</div></a><a href="../pages/vm--openvz_vm_list.html" class="btn btn-default"><div class="icon icon-vm" aria-hidden="true"></div><div class="title">Virtualización</div></a><a href="../pages/monitor--show_sys_state--state-system.html" class="btn btn-default"><div class="icon icon-monitor" aria-hidden="true"></div><div class="title">Monitor</div></a><a href="../pages/admin--server_list.html" class="btn btn-default"><div class="icon icon-admin" aria-hidden="true"></div><div class="title">Sistema</div></a><a href="../pages/tools--user_settings.html" class="btn btn-default"><div class="icon icon-tools" aria-hidden="true"></div><div class="title">Herramientas</div></a><a href="../pages/help--help_faq_sections_list.html" class="btn btn-default"><div class="icon icon-help" aria-hidden="true"></div><div class="title">Ayuda</div></a></nav></div>
+<button class="btn btn-default demo-sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú de DNS</button>
+<div class="demo-layout"><aside id="sidebar" aria-label="Herramientas de DNS"><header>Asistente de DNS</header><ul><li><a href="../pages/dns--dns_wizard.html">Añadir zona DNS</a></li><li><a href="../pages/dns--dns_import.html">Importar archivo de Zona</a></li><li><a href="../pages/dns--dns_template_list.html">Plantillas</a></li></ul><header>DNS</header><ul><li><a href="../pages/dns--dns_soa_list.html">Zonas</a></li></ul><header>Secondary DNS</header><ul><li><a href="../pages/dns--dns_slave_list.html">Zonas DNS secundarias</a></li></ul><header>Todas las pantallas</header><ul><li><a href="../catalogo.html#dns">Ver las 34 vistas de DNS</a></li></ul></aside>
+<main id="content"><div class="demo-breadcrumb"><a href="../catalogo.html">Pantallas</a> / <a href="../catalogo.html#dns">DNS</a> / DNS RP</div>
+<form id="pageForm" name="pageForm" class="form-horizontal" action="#" autocomplete="off"><div id="pageContent"><div class="page-header"><h1>DNS RP</h1></div><div class="content-tab-wrapper"><ul class="nav nav-tabs" aria-label="Pestañas de la herramienta"><li class="active"><a href="dns--dns_rp_edit.html">DNS RP</a></li></ul><div id="tabbox_content" class="tab-content"><div class="tab-pane active">            <div class="form-group">
+                <label for="name" class="col-sm-3 control-label">Nombre del host</label>
+                <div class="col-sm-9"><input type="text" name="name" id="name" value="nube-ejemplo.test" class="form-control" aria-label="Nombre del host" data-demo-record-values="[&quot;nube-ejemplo.test&quot;, &quot;estudio-luna.test&quot;, &quot;tienda-aurora.test&quot;]"></div></div>
+            <div class="form-group">
+                <label for="data" class="col-sm-3 control-label">Persona Responsable</label>
+                <div class="col-sm-9"><input type="text" name="data" id="data" value="192.0.2.10" class="form-control" aria-label="Persona Responsable" data-demo-record-values="[&quot;192.0.2.10&quot;, &quot;192.0.2.11&quot;, &quot;192.0.2.12&quot;]"></div></div>
+            <div class="form-group">
+                <label for="ttl" class="col-sm-3 control-label">TTL</label>
+                <div class="col-sm-9"><input type="text" name="ttl" id="ttl" value="3600" class="form-control" aria-label="TTL" data-demo-record-values="[&quot;3600&quot;, &quot;3600&quot;, &quot;3600&quot;]"></div></div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Habilitado</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="active" name="active" value="y" checked aria-label="Habilitado">
+                </div>
+            </div>
+        
+            
+        <input type="hidden" name="id" value="1">
+        <input type="hidden" name="zone" value="nube-ejemplo.test">
+        <input type="hidden" name="type" value="RP">
+            
+        <div class="clear"><div class="right">
+            <button class="btn btn-default formbutton-success" type="button" value="Guardar" data-demo-action="save">Guardar</button>
+            <button class="btn btn-default formbutton-default" type="button" value="Cancelar" data-demo-link="dns--dns_records_edit.html">Cancelar</button>
+        </div></div>
+</div></div></div></div></form>
+<details class="demo-source"><summary>Acerca de esta vista</summary><p>Vista estática de la copia local de ISPConfig 3.3dev. Los campos y recursos visuales provienen de sus plantillas. Los datos y estados son ficticios; los botones de operación se simulan en memoria.</p><p>Origen: <code>interface/web/dns/templates/dns_rp_edit.htm</code></p></details>
+</main></div><footer id="footer">powered by ISPConfig · Vista HTML sin conexión · <a href="../LEEME.html">Instrucciones y alcance</a> · <button type="button" id="demo-reset">Restablecer esta vista</button></footer>
+</div></div></div><div id="demo-toast" role="status" aria-live="polite" hidden></div>
+<dialog id="demo-dialog" aria-labelledby="demo-dialog-title"><h2 id="demo-dialog-title">Eliminar registro ficticio</h2><p>El registro se ocultará de esta vista hasta recargar la página.</p><div><button type="button" class="btn btn-default" data-dialog="cancel">Cancelar</button> <button type="button" class="btn btn-danger" data-dialog="confirm">Eliminar de la demo</button></div></dialog>
+<script src="../assets/catalog.js"></script><script src="../assets/demo.js"></script></body></html>

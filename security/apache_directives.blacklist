@@ -1,0 +1,8 @@
+/^\s*["']?(LoadModule|LoadFile|Include|IncludeOptional)["']?(\s+|[\\]|$)/mi
+/^\s*["']?(SuexecUserGroup|suPHP_UserGroup|suPHP_PHPPath|suPHP_ConfigPath)["']?(\s+|[\\]|$)/mi
+/^\s*["']?(FCGIWrapper|FastCgiExternalServer)["']?(\s+|[\\]|$)/mi
+/^\s*["']?(CustomLog|ErrorLog|TransferLog|GlobalLog|ForensicLog)["']?(\s+|[\\]|$)/mi
+/^\s*["']?(RewriteMap)["']?(\s+|[\\]|$)/mi
+/^\s*["']?\$\{/m
+/^\s*<\s*\/?\s*(VirtualHost|Macro)\b/mi
+/^\s*["']?(Use)["']?(\s+|[\\]|$)/mi

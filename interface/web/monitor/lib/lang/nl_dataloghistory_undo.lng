@@ -1,0 +1,8 @@
+<?php
+$wb['list_head_txt'] = 'Data Log History Entry';
+$wb['success_txt'] = 'Undo successful';
+$wb['error_txt'] = 'Error during undo: Record does not exist anymore';
+$wb['error_undelete_txt'] = 'Error during undelete: Record with primary id already existing.';
+$wb['error_undelete_dependency_txt'] = 'Error during undelete: The server or the group of the record does not exist anymore.';
+$wb['btn_cancel_txt'] = 'Back';
+?>

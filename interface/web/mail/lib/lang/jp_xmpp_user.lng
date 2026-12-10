@@ -1,0 +1,16 @@
+<?php
+$wb['list_head_txt'] = 'XMPPユーザーアカウント';
+$wb['jid_txt'] = 'Jabber ID (JID)';
+$wb['active_txt'] = '有効';
+$wb['cryptpwd_txt'] = 'パスワード';
+$wb['password_strength_txt'] = 'パスワード強度';
+$wb['error_no_pwd'] = 'Password is empty. / パスワードを入力してください。';
+$wb['password_txt'] = 'パスワード';
+$wb['generate_password_txt'] = 'パスワード生成';
+$wb['repeat_password_txt'] = 'パスワード再入力';
+$wb['password_mismatch_txt'] = 'The passwords do not match. / パスワードが一致しません。';
+$wb['password_match_txt'] = 'The passwords do match. / パスワードが一致しました。';
+$wb['no_domain_perm'] = 'You have no permission for this domain. / このドメインの権限がありません。';
+$wb['limit_xmpp_user_txt'] = 'The max. number of xmpp accounts for your account is reached. / XMPPアカウントの作成上限に達しました。';
+$wb['jid_error_isemail'] = 'Invalid Jabber ID.';
+$wb['jid_error_unique'] = 'Duplicate Jabber ID.';

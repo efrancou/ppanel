@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Dominio para correo · Dominio · ISPConfig · Demo HTML</title><link rel="icon" href="../assets/theme/favicon/favicon.ico"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/fonts.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/ispconfig.css"><link rel="stylesheet" href="../assets/theme/stylesheets/themes/default/theme.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/font-awesome-4.7.0/css/font-awesome.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../assets/demo.css"></head>
+<body class="" data-page="mail--mail_domain_edit" data-module="mail" data-prefix="../">
+<a class="demo-skip" href="#pageContent">Ir al contenido</a>
+<div class="demo-banner"><div><strong>DEMO HTML</strong> · Datos ficticios · Las acciones se simulan en esta pestaña</div><a href="../catalogo.html">Catálogo completo</a></div>
+<div id="container"><div id="main-wrapper"><div id="inner-wrapper">
+<div class="clear demo-header"><a href="../index.html" id="logo" aria-label="ISPConfig · Inicio"><img src="../assets/theme/images/logo.png" srcset="../assets/theme/images/logo@2x.png 2x" width="200" height="65" alt="ISPConfig"></a>
+<div id="headerbar"><div class="demo-roles"><a href="../pages/login--index.html">Acceso</a><a href="../pages/mailuser--index.html">Usuario de correo</a><span class="demo-user">admin</span></div>
+<label class="sr-only" for="demo-search">Buscar pantallas y herramientas</label><input id="demo-search" type="search" class="form-control" placeholder="Buscar herramientas o pantallas…" autocomplete="off"><div id="demo-search-results" hidden></div></div></div>
+<div id="topnav-container"><nav id="main-navigation" class="btn-group btn-group-justified" aria-label="Módulos de ISPConfig"><a href="../pages/dashboard--dashboard.html" class="btn btn-default"><div class="icon icon-dashboard" aria-hidden="true"></div><div class="title">Inicio</div></a><a href="../pages/client--clients_list.html" class="btn btn-default"><div class="icon icon-client" aria-hidden="true"></div><div class="title">Clientes</div></a><a href="../pages/sites--web_vhost_domain_list.html" class="btn btn-default"><div class="icon icon-sites" aria-hidden="true"></div><div class="title">Sitios</div></a><a href="../pages/mail--mail_domain_list.html" class="btn btn-default active"><div class="icon icon-mail" aria-hidden="true"></div><div class="title">Correo</div></a><a href="../pages/dns--dns_soa_list.html" class="btn btn-default"><div class="icon icon-dns" aria-hidden="true"></div><div class="title">DNS</div></a><a href="../pages/vm--openvz_vm_list.html" class="btn btn-default"><div class="icon icon-vm" aria-hidden="true"></div><div class="title">Virtualización</div></a><a href="../pages/monitor--show_sys_state--state-system.html" class="btn btn-default"><div class="icon icon-monitor" aria-hidden="true"></div><div class="title">Monitor</div></a><a href="../pages/admin--server_list.html" class="btn btn-default"><div class="icon icon-admin" aria-hidden="true"></div><div class="title">Sistema</div></a><a href="../pages/tools--user_settings.html" class="btn btn-default"><div class="icon icon-tools" aria-hidden="true"></div><div class="title">Herramientas</div></a><a href="../pages/help--help_faq_sections_list.html" class="btn btn-default"><div class="icon icon-help" aria-hidden="true"></div><div class="title">Ayuda</div></a></nav></div>
+<button class="btn btn-default demo-sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú de Correo</button>
+<div class="demo-layout"><aside id="sidebar" aria-label="Herramientas de Correo"><header>Cuentas de correo</header><ul><li><a href="../pages/mail--mail_domain_list.html">Dominio</a></li><li><a href="../pages/mail--mail_aliasdomain_list.html">Alias de dominio</a></li><li><a href="../pages/mail--mail_user_list.html">Buzón de correo</a></li><li><a href="../pages/mail--mail_alias_list.html">Alias de correo</a></li><li><a href="../pages/mail--mail_forward_list.html">Reenvío de correo</a></li><li><a href="../pages/mail--mail_domain_catchall_list.html">Correo \&quot;recoge-todo\&quot;</a></li><li><a href="../pages/mail--mail_whitelist_list.html">Lista blanca de correo</a></li><li><a href="../pages/mail--mail_blacklist_list.html">Lista negra de correo</a></li><li><a href="../pages/mail--mail_transport_list.html">Enrutador de correo</a></li></ul><header>Mailing List</header><ul><li><a href="../pages/mail--mail_mailinglist_list.html">Mailing List</a></li></ul><header>Filtro de spam</header><ul><li><a href="../pages/mail--spamfilter_whitelist_list.html">Lista blanca</a></li><li><a href="../pages/mail--spamfilter_blacklist_list.html">Lista negra</a></li><li><a href="../pages/mail--spamfilter_users_list.html">Usuario / Dominio</a></li><li><a href="../pages/mail--spamfilter_policy_list.html">Directiva</a></li></ul><header>Receptor de correo</header><ul><li><a href="../pages/mail--mail_get_list.html">Receptor de correo</a></li></ul><header>Jabber / XMPP</header><ul><li><a href="../pages/mail--xmpp_domain_list.html">XMPP Domain</a></li><li><a href="../pages/mail--xmpp_user_list.html">XMPP Account</a></li></ul><header>Estadísticas</header><ul><li><a href="../pages/mail--user_quota_stats_list.html">Cuota de los buzones</a></li><li><a href="../pages/mail--mail_user_stats_list.html">Tráfico de los buzones</a></li><li><a href="../pages/mail--backup_stats_list.html">Backup Stats</a></li></ul><header>Configuraciones del servidor</header><ul><li><a href="../pages/mail--mail_whitelist_list.html">Lista blanca de Postfix</a></li><li><a href="../pages/mail--mail_blacklist_list.html">Lista negra de Postfix</a></li><li><a href="../pages/mail--mail_content_filter_list.html">Filtro de contenido</a></li><li><a href="../pages/mail--mail_transport_list.html">Enrutador de correo</a></li><li><a href="../pages/mail--mail_relay_domain_list.html">Relay Domains</a></li><li><a href="../pages/mail--mail_relay_recipient_list.html">Recipientes de retransmisión</a></li></ul><header>Todas las pantallas</header><ul><li><a href="../catalogo.html#mail">Ver las 57 vistas de Correo</a></li></ul></aside>
+<main id="content"><div class="demo-breadcrumb"><a href="../catalogo.html">Pantallas</a> / <a href="../catalogo.html#mail">Correo</a> / Dominio para correo · Dominio</div>
+<form id="pageForm" name="pageForm" class="form-horizontal" action="#" autocomplete="off"><div id="pageContent"><div class="page-header"><h1>Dominio para correo · Dominio</h1></div><div class="content-tab-wrapper"><ul class="nav nav-tabs" aria-label="Pestañas de la herramienta"><li class="active"><a href="mail--mail_domain_edit.html">Dominio</a></li></ul><div id="tabbox_content" class="tab-content"><div class="tab-pane active">                 
+                <div class="form-group">
+                    
+                            <label for="server_id" class="col-sm-3 control-label">Servidor</label>
+                            <div class="col-sm-9"><select name="server_id" id="server_id" class="form-control" aria-label="Servidor"><option value="1" selected>panel01.demo.test</option><option value="2">mail01.demo.test</option><option value="3">dns01.demo.test</option></select></div>
+                    
+                </div>
+                
+                    <div class="form-group">
+                        <label for="client_group_id" class="col-sm-3 control-label">Cliente</label>
+                        <div class="col-sm-9"><select name="client_group_id" id="client_group_id" class="form-control" aria-label="Client"><option value="1" selected>Ana Torres</option><option value="2">Bruno Ríos</option><option value="3">Clara Méndez</option></select></div>
+                    </div>
+               
+            
+
+            
+
+            <div class="form-group">
+                <label for="domain" class="col-sm-3 control-label">Dominio</label>
+                
+                        <div class="col-sm-9"><input type="text" name="domain" id="domain" value="nube-ejemplo.test" class="form-control" aria-label="Dominio" data-demo-record-values="[&quot;nube-ejemplo.test&quot;, &quot;estudio-luna.test&quot;, &quot;tienda-aurora.test&quot;]"></div>
+            </div>
+            <div class="form-group">
+                <label for="policy" class="col-sm-3 control-label">Filtro de spam</label>
+                <div class="col-sm-9"><select name="policy" id="policy" class="form-control" aria-label="Filtro de spam"><option value="0" selected>Heredar del dominio</option><option value="1">Normal</option><option value="2">Permisivo</option><option value="3">Estricto</option></select></div>
+            </div>
+            
+            
+              <div class="form-group">
+                <label for="relay_host" class="col-sm-3 control-label">Relayhost</label>
+                <div class="col-sm-9">
+                  <input type="text" name="relay_host" id="relay_host" value="" class="form-control" aria-label="Relay host" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="relay_user" class="col-sm-3 control-label">Relayhost User</label>
+                <div class="col-sm-9">
+                  <input type="text" name="relay_user" id="relay_user" value="" class="form-control" aria-label="Relay user" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="relay_pass" class="col-sm-3 control-label">Relayhost Password</label>
+                <div class="col-sm-9">
+                  <input type="text" name="relay_pass" id="relay_pass" value="" class="form-control" aria-label="Relay pass" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]">
+                </div>
+              </div>
+            
+            
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Habilitado</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="active" name="active" value="y" checked aria-label="Habilitado">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Local delivery</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="local_delivery" name="local_delivery" value="y" checked aria-label="Local delivery">
+                </div>
+            </div>
+			
+				<input type="hidden" name="domain_module" value="1" id="domain_module">
+			
+            <div class="col-sm-12" style="padding:0"><button class="btn btn-default formbutton-default" type="button" data-toggle="collapse" data-target="#toggle-dkim" aria-expanded="false" aria-controls="toggle-dkim">Correo Identificado por Claves de Dominio (DKIM)</button></div>
+            <div id="toggle-dkim" class="collapse">
+              <div class="form-group">
+                <label class="col-sm-3 control-label">Activar DKIM</label>
+                <div class="col-sm-9">
+                  <input type="checkbox" id="dkim" name="dkim" value="y" aria-label="Activar DKIM">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="dkim_selector" class="col-sm-3 control-label">Selector DKIM</label>
+                <div class="col-sm-9"><input type="text" name="dkim_selector" id="dkim_selector" value="default" class="form-control" aria-label="Selector DKIM" data-demo-record-values="[&quot;default&quot;, &quot;default&quot;, &quot;default&quot;]"></div></div>
+              <div class="form-group">
+                <label for="dkim_private" class="col-sm-3 control-label">Clave privada DKIM</label>
+                <div class="col-sm-9"><textarea class="form-control" name="dkim_private" id="dkim_private" rows="10" cols="30"></textarea></div>
+              </div>
+				<a class="btn btn-default formbutton-default" id="dkim-button" value="Generar clave privada DKIM">Generar clave privada DKIM</a>
+		<div class="form-group">
+                <div class="col-sm-9"><textarea class="form-control" name="dkim_public" style="display:none;" id="dkim_public" rows="5" cols="30" readonly></textarea></div>
+              </div>
+
+              <div class="form-group">
+                <label for="dns_record" class="col-sm-3 control-label">Registro DNS</label>
+                <div class="col-sm-9"><textarea class="form-control" name="dns_record" id="dns_record" rows="10" cols="30" readonly></textarea></div>
+              </div>
+
+            </div>
+
+        <input type="hidden" name="id" value="1">
+        <input type="hidden" name="type" value="local">
+        <div class="clear">
+            
+            <div class="right">
+                <button class="btn btn-default formbutton-success" type="button" value="Guardar" data-demo-action="save">Guardar</button>
+                <button class="btn btn-default formbutton-default" type="button" value="Cancelar" data-demo-link="mail--mail_domain_list.html">Cancelar</button>
+            </div>
+	</div>
+
+</div></div></div></div></form>
+<details class="demo-source"><summary>Acerca de esta vista</summary><p>Vista estática de la copia local de ISPConfig 3.3dev. Los campos y recursos visuales provienen de sus plantillas. Los datos y estados son ficticios; los botones de operación se simulan en memoria.</p><p>Origen: <code>interface/web/mail/templates/mail_domain_edit.htm</code></p></details>
+</main></div><footer id="footer">powered by ISPConfig · Vista HTML sin conexión · <a href="../LEEME.html">Instrucciones y alcance</a> · <button type="button" id="demo-reset">Restablecer esta vista</button></footer>
+</div></div></div><div id="demo-toast" role="status" aria-live="polite" hidden></div>
+<dialog id="demo-dialog" aria-labelledby="demo-dialog-title"><h2 id="demo-dialog-title">Eliminar registro ficticio</h2><p>El registro se ocultará de esta vista hasta recargar la página.</p><div><button type="button" class="btn btn-default" data-dialog="cancel">Cancelar</button> <button type="button" class="btn btn-danger" data-dialog="confirm">Eliminar de la demo</button></div></dialog>
+<script src="../assets/catalog.js"></script><script src="../assets/demo.js"></script></body></html>

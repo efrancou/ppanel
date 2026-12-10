@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Server Config · Web · ISPConfig · Demo HTML</title><link rel="icon" href="../assets/theme/favicon/favicon.ico"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/fonts.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/ispconfig.css"><link rel="stylesheet" href="../assets/theme/stylesheets/themes/default/theme.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/font-awesome-4.7.0/css/font-awesome.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../assets/demo.css"></head>
+<body class="" data-page="admin--server_config_web_edit" data-module="admin" data-prefix="../">
+<a class="demo-skip" href="#pageContent">Ir al contenido</a>
+<div class="demo-banner"><div><strong>DEMO HTML</strong> · Datos ficticios · Las acciones se simulan en esta pestaña</div><a href="../catalogo.html">Catálogo completo</a></div>
+<div id="container"><div id="main-wrapper"><div id="inner-wrapper">
+<div class="clear demo-header"><a href="../index.html" id="logo" aria-label="ISPConfig · Inicio"><img src="../assets/theme/images/logo.png" srcset="../assets/theme/images/logo@2x.png 2x" width="200" height="65" alt="ISPConfig"></a>
+<div id="headerbar"><div class="demo-roles"><a href="../pages/login--index.html">Acceso</a><a href="../pages/mailuser--index.html">Usuario de correo</a><span class="demo-user">admin</span></div>
+<label class="sr-only" for="demo-search">Buscar pantallas y herramientas</label><input id="demo-search" type="search" class="form-control" placeholder="Buscar herramientas o pantallas…" autocomplete="off"><div id="demo-search-results" hidden></div></div></div>
+<div id="topnav-container"><nav id="main-navigation" class="btn-group btn-group-justified" aria-label="Módulos de ISPConfig"><a href="../pages/dashboard--dashboard.html" class="btn btn-default"><div class="icon icon-dashboard" aria-hidden="true"></div><div class="title">Inicio</div></a><a href="../pages/client--clients_list.html" class="btn btn-default"><div class="icon icon-client" aria-hidden="true"></div><div class="title">Clientes</div></a><a href="../pages/sites--web_vhost_domain_list.html" class="btn btn-default"><div class="icon icon-sites" aria-hidden="true"></div><div class="title">Sitios</div></a><a href="../pages/mail--mail_domain_list.html" class="btn btn-default"><div class="icon icon-mail" aria-hidden="true"></div><div class="title">Correo</div></a><a href="../pages/dns--dns_soa_list.html" class="btn btn-default"><div class="icon icon-dns" aria-hidden="true"></div><div class="title">DNS</div></a><a href="../pages/vm--openvz_vm_list.html" class="btn btn-default"><div class="icon icon-vm" aria-hidden="true"></div><div class="title">Virtualización</div></a><a href="../pages/monitor--show_sys_state--state-system.html" class="btn btn-default"><div class="icon icon-monitor" aria-hidden="true"></div><div class="title">Monitor</div></a><a href="../pages/admin--server_list.html" class="btn btn-default active"><div class="icon icon-admin" aria-hidden="true"></div><div class="title">Sistema</div></a><a href="../pages/tools--user_settings.html" class="btn btn-default"><div class="icon icon-tools" aria-hidden="true"></div><div class="title">Herramientas</div></a><a href="../pages/help--help_faq_sections_list.html" class="btn btn-default"><div class="icon icon-help" aria-hidden="true"></div><div class="title">Ayuda</div></a></nav></div>
+<button class="btn btn-default demo-sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú de Sistema</button>
+<div class="demo-layout"><aside id="sidebar" aria-label="Herramientas de Sistema"><header>Administrador de usuarios</header><ul><li><a href="../pages/admin--users_list.html">Usuarios del sistema</a></li><li><a href="../pages/admin--remote_user_list.html">Usuarios remotos</a></li></ul><header>Sistema</header><ul><li><a href="../pages/admin--server_list.html">Servicios del servidor</a></li><li><a href="../pages/admin--server_config_list.html">Configuración del servidor</a></li><li><a href="../pages/admin--server_ip_list.html">Direcciones IP del servidor</a></li><li><a href="../pages/admin--server_ip_map_list.html">Server IPv4 mapping</a></li><li><a href="../pages/admin--server_php_list.html">Versiones adicionales de PHP</a></li><li><a href="../pages/admin--directive_snippets_list.html">Fragmentos de código</a></li><li><a href="../pages/admin--firewall_list.html">Corta fuego</a></li></ul><header>Interfaz</header><ul><li><a href="../pages/admin--system_config_sites_edit.html">Configuración principal</a></li></ul><header>Instalador de extensiones</header><ul><li><a href="../pages/admin--extension_repo_list.html">Extensiones disponibles</a></li><li><a href="../pages/admin--extension_install_list.html">Extensiones instaladas</a></li></ul><header>Acciones remotas</header><ul><li><a href="../pages/admin--remote_action_osupdate.html">Actualizar el S.O.</a></li><li><a href="../pages/admin--remote_action_ispcupdate.html">Actualizar ISPConfig</a></li></ul><header>Todas las pantallas</header><ul><li><a href="../catalogo.html#admin">Ver las 53 vistas de Sistema</a></li></ul></aside>
+<main id="content"><div class="demo-breadcrumb"><a href="../catalogo.html">Pantallas</a> / <a href="../catalogo.html#admin">Sistema</a> / Server Config · Web</div>
+<form id="pageForm" name="pageForm" class="form-horizontal" action="#" autocomplete="off"><div id="pageContent"><div class="page-header"><h1>Server Config · Web</h1></div><div class="content-tab-wrapper"><ul class="nav nav-tabs" aria-label="Pestañas de la herramienta"><li><a href="admin--server_config_server_edit.html">Servidor</a></li><li><a href="admin--server_config_mail_edit.html">Correo</a></li><li><a href="admin--server_config_getmail_edit.html">Getmail</a></li><li class="active"><a href="admin--server_config_web_edit.html">Web</a></li><li><a href="admin--server_config_dns_edit.html">DNS</a></li><li><a href="admin--server_config_fastcgi_edit.html">FastCGI</a></li><li><a href="admin--server_config_xmpp_edit.html">XMPP</a></li><li><a href="admin--server_config_jailkit_edit.html">Jailkit</a></li><li><a href="admin--server_config_vlogger_edit.html">Vlogger</a></li><li><a href="admin--server_config_cron_edit.html">Cron</a></li><li><a href="admin--server_config_rescue_edit.html">Rescatadores</a></li></ul><div id="tabbox_content" class="tab-content"><div class="tab-pane active"><div class="alert alert-info"><h4 style="text-align:center">Configuration for panel01.demo.test</h4></div>
+
+<div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+  <div class="panel panel-default">
+    <div class="panel-heading" role="tab" id="headingWeb">
+      <h4 class="panel-title">
+        <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseWeb" aria-expanded="true" aria-controls="collapseWeb">
+          Servidor Web
+        </a>
+      </h4>
+    </div>
+    <div id="collapseWeb" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingWeb">
+      <div class="panel-body">
+	  
+	  <div class="form-group">
+                <label class="col-sm-3 control-label">Tipo de servidor</label>
+                <div class="col-sm-9">
+					<select name="server_type" id="server_type" class="form-control" aria-label="Tipo de servidor"><option value="apache">Apache</option><option value="nginx" selected>Nginx</option></select>
+				</div>
+            </div>
+            <div class="form-group">
+                <label for="website_basedir" class="col-sm-3 control-label">Directorio base del sitio web</label>
+                <div class="col-sm-9"><input type="text" name="website_basedir" id="website_basedir" value="/var/www" class="form-control" aria-label="Directorio base del sitio web" data-demo-record-values="[&quot;/var/www&quot;, &quot;/var/www&quot;, &quot;/var/www&quot;]"></div></div>
+            <div class="form-group">
+                <label for="website_path" class="col-sm-3 control-label">Directorio del sito web</label>
+                <div class="col-sm-9"><input type="text" name="website_path" id="website_path" value="/var/www/clients/client[client_id]/web[website_id]" class="form-control" aria-label="Directorio del sito web" data-demo-record-values="[&quot;/var/www/clients/client[client_id]/web[website_id]&quot;, &quot;/var/www/clients/client[client_id]/web[website_id]&quot;, &quot;/var/www/clients/client[client_id]/web[website_id]&quot;]"></div></div>
+            <div class="form-group">
+                <label for="website_symlinks" class="col-sm-3 control-label">Enlaces simbólicos del sitio web</label>
+                <div class="col-sm-9"><input type="text" name="website_symlinks" id="website_symlinks" value="/var/www/[website_domain]" class="form-control" aria-label="Enlaces simbólicos del sitio web" data-demo-record-values="[&quot;/var/www/[website_domain]&quot;, &quot;/var/www/[website_domain]&quot;, &quot;/var/www/[website_domain]&quot;]"></div></div>
+            <div class="form-group">
+                <label for="website_symlinks_rel" class="col-sm-3 control-label">Crear enlaces simbólicos relativos</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="website_symlinks_rel" name="website_symlinks_rel" value="y" aria-label="Crear enlaces simbólicos relativos">
+                </div>
+            </div>
+			<div class="form-group">
+                <label for="website_symlinks_rel" class="col-sm-3 control-label">Sistema de archivos de la red.</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="network_filesystem" name="network_filesystem" value="y" aria-label="Sistema de archivos de la red.">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="website_autoalias" class="col-sm-3 control-label">Auto alias para el sitio web</label>
+                <div class="col-sm-6"><input type="text" name="website_autoalias" id="website_autoalias" value="" class="form-control" aria-label="Auto alias para el sitio web" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"> &nbsp;Marcadores de posición: <a href="#" class="addPlaceholder" data-demo-action="simulate">[client_id]</a>, <a href="#" class="addPlaceholder" data-demo-action="simulate">[client_username]</a>, <a href="#" class="addPlaceholder" data-demo-action="simulate">[website_id]</a>, <a href="#" class="addPlaceholder" data-demo-action="simulate">[website_domain]</a></div>
+            </div>
+		<div class="form-group">
+			<label for="vhost_rewrite_v6" class="col-sm-3 control-label">Reescribir IPv6 en el espejo</label>
+			<div class="col-sm-9">
+				<input type="checkbox" id="vhost_rewrite_v6" name="vhost_rewrite_v6" value="y" aria-label="Reescribir IPv6 en el espejo">
+			</div>
+		</div>
+        <div class="form-group">
+            <label for="vhost_proxy_protocol_enabled" class="col-sm-3 control-label">Enable PROXY Protocol</label>
+            <div class="col-sm-9">
+                <select name="vhost_proxy_protocol_enabled" id="vhost_proxy_protocol_enabled" class="form-control" aria-label="Enable PROXY Protocol"><option value="n" selected>Disabled</option><option value="y">Enabled (per site)</option><option value="all">Enabled (all sites)</option></select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="vhost_proxy_protocol_protocols" class="col-sm-3 control-label">Use PROXY Protocol on</label>
+            <div class="col-sm-9">
+                <select name="vhost_proxy_protocol_protocols" id="vhost_proxy_protocol_protocols" class="form-control" aria-label="Use PROXY Protocol on"><option value="ipv4" selected>IPv4</option><option value="ipv6">IPv6</option><option value="ipv4,ipv6">IPv4 + IPv6</option></select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="vhost_proxy_protocol_http_port" class="col-sm-3 control-label">PROXY Protocol HTTP Port</label>
+            <div class="col-sm-9"><input type="text" name="vhost_proxy_protocol_http_port" id="vhost_proxy_protocol_http_port" value="880" class="form-control" aria-label="PROXY Protocol HTTP Port" data-demo-record-values="[&quot;880&quot;, &quot;880&quot;, &quot;880&quot;]"></div>
+        </div>
+        <div class="form-group">
+            <label for="vhost_proxy_protocol_https_port" class="col-sm-3 control-label">PROXY Protocol HTTPS Port</label>
+            <div class="col-sm-9"><input type="text" name="vhost_proxy_protocol_https_port" id="vhost_proxy_protocol_https_port" value="8443" class="form-control" aria-label="PROXY Protocol HTTPS Port" data-demo-record-values="[&quot;8443&quot;, &quot;8443&quot;, &quot;8443&quot;]"></div>
+        </div>
+            <div class="form-group apache">
+                <label for="vhost_conf_dir" class="col-sm-3 control-label">Directorio de configuración de host virtual</label>
+                <div class="col-sm-9"><input type="text" name="vhost_conf_dir" id="vhost_conf_dir" value="/etc/apache2/sites-available" class="form-control" aria-label="Directorio de configuración de host virtual" data-demo-record-values="[&quot;/etc/apache2/sites-available&quot;, &quot;/etc/apache2/sites-available&quot;, &quot;/etc/apache2/sites-available&quot;]"></div></div>
+            <div class="form-group apache">
+                <label for="vhost_conf_enabled_dir" class="col-sm-3 control-label">Directorio de configuración de host virtual habilitados</label>
+                <div class="col-sm-9"><input type="text" name="vhost_conf_enabled_dir" id="vhost_conf_enabled_dir" value="/etc/apache2/sites-enabled" class="form-control" aria-label="Directorio de configuración de host virtual habilitados" data-demo-record-values="[&quot;/etc/apache2/sites-enabled&quot;, &quot;/etc/apache2/sites-enabled&quot;, &quot;/etc/apache2/sites-enabled&quot;]"></div></div>
+            <div class="form-group apache">
+                <label for="apache_init_script" class="col-sm-3 control-label">Apache init script</label>
+                <div class="col-sm-9"><input type="text" name="apache_init_script" id="apache_init_script" value="apache2" class="form-control" aria-label="Apache init script" data-demo-record-values="[&quot;apache2&quot;, &quot;apache2&quot;, &quot;apache2&quot;]">Dejar esto vacío detectará automáticamente el script de inicio de Apache</div></div>
+            <div class="form-group nginx">
+                <label for="nginx_enable_pagespeed" class="col-sm-3 control-label">Makes Pagespeed available</label>
+                <div class="col-sm-9"><input type="checkbox" id="nginx_enable_pagespeed" name="nginx_enable_pagespeed" value="y" aria-label="Makes Pagespeed available"></div></div>
+            <div class="form-group nginx">
+                <label for="nginx_vhost_conf_dir" class="col-sm-3 control-label">Directorio de configuración de host virtual de Nginx</label>
+                <div class="col-sm-9"><input type="text" name="nginx_vhost_conf_dir" id="nginx_vhost_conf_dir" value="/etc/nginx/sites-available" class="form-control" aria-label="Directorio de configuración de host virtual de Nginx" data-demo-record-values="[&quot;/etc/nginx/sites-available&quot;, &quot;/etc/nginx/sites-available&quot;, &quot;/etc/nginx/sites-available&quot;]"></div></div>
+            <div class="form-group nginx">
+                <label for="nginx_vhost_conf_enabled_dir" class="col-sm-3 control-label">Directorio de configuración de host virtual de Nginx habilitado</label>
+                <div class="col-sm-9"><input type="text" name="nginx_vhost_conf_enabled_dir" id="nginx_vhost_conf_enabled_dir" value="/etc/nginx/sites-enabled" class="form-control" aria-label="Directorio de configuración de host virtual de Nginx habilitado" data-demo-record-values="[&quot;/etc/nginx/sites-enabled&quot;, &quot;/etc/nginx/sites-enabled&quot;, &quot;/etc/nginx/sites-enabled&quot;]"></div></div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Nivel de seguridad</label>
+                <div class="col-sm-9"><select name="security_level" id="security_level" class="form-control" aria-label="Nivel de seguridad"><option value="10">Medium</option><option value="20" selected>High</option></select></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Comprobar configuración de apache al reiniciar</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="check_apache_config" name="check_apache_config" value="y" checked aria-label="Comprobar configuración de apache al reiniciar">
+                </div>
+            </div>
+            <div class="form-group apache">
+                <label for="user" class="col-sm-3 control-label">Usuario para Apache</label>
+                <div class="col-sm-9"><input type="text" name="user" id="user" value="www-data" class="form-control" aria-label="User" data-demo-record-values="[&quot;www-data&quot;, &quot;www-data&quot;, &quot;www-data&quot;]"></div></div>
+            <div class="form-group apache">
+                <label for="group" class="col-sm-3 control-label">Grupo para Apache</label>
+                <div class="col-sm-9"><input type="text" name="group" id="group" value="www-data" class="form-control" aria-label="Group" data-demo-record-values="[&quot;www-data&quot;, &quot;www-data&quot;, &quot;www-data&quot;]"></div></div>
+            <div class="form-group nginx">
+                <label for="nginx_user" class="col-sm-3 control-label">Usuario para Nginx</label>
+                <div class="col-sm-9"><input type="text" name="nginx_user" id="nginx_user" value="www-data" class="form-control" aria-label="Usuario para Nginx" data-demo-record-values="[&quot;www-data&quot;, &quot;www-data&quot;, &quot;www-data&quot;]"></div></div>
+            <div class="form-group nginx">
+                <label for="nginx_group" class="col-sm-3 control-label">Grupo para Nginx</label>
+                <div class="col-sm-9"><input type="text" name="nginx_group" id="nginx_group" value="www-data" class="form-control" aria-label="Grupo para Nginx" data-demo-record-values="[&quot;www-data&quot;, &quot;www-data&quot;, &quot;www-data&quot;]"></div></div>
+            <div class="form-group nginx">
+                <label for="nginx_cgi_socket" class="col-sm-3 control-label">Socket CGI de Nginx</label>
+                <div class="col-sm-9"><input type="text" name="nginx_cgi_socket" id="nginx_cgi_socket" value="" class="form-control" aria-label="Socket CGI de Nginx" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+            <div class="form-group apache">
+                <label for="htaccess_allow_override" class="col-sm-3 control-label">.htaccess AllowOverride</label>
+                <div class="col-sm-9"><input type="text" name="htaccess_allow_override" id="htaccess_allow_override" value="All" class="form-control" aria-label=".htaccess AllowOverride" data-demo-record-values="[&quot;All&quot;, &quot;All&quot;, &quot;All&quot;]"></div></div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Activar comodín IP (*)</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="enable_ip_wildcard" name="enable_ip_wildcard" value="y" checked aria-label="Activar comodín IP (*)">
+                </div>
+            </div>
+			<div class="form-group">
+                <label class="col-sm-3 control-label">Store website access and error logs</label>
+                <div class="col-sm-9">
+					<select name="logging" id="logging" class="form-control" aria-label="Store website access and error logs"><option value="yes" selected>Yes</option><option value="anon">Anonymize IP</option><option value="no">No</option></select> Use Tools &gt; Resync to apply changes to existing sites. For Apache, access and error log can be anonymized. For nginx, only the access log is anonymized, the error log will contain IP addresses.
+				</div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Enviar notificación de tráfico sobrepasado al administrador</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="overtraffic_notify_admin" name="overtraffic_notify_admin" value="y" checked aria-label="Enviar notificación de tráfico sobrepasado al administrador">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Send overtraffic notification to reseller</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="overtraffic_notify_reseller" name="overtraffic_notify_reseller" value="y" checked aria-label="Send overtraffic notification to reseller">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Enviar notificación de tráfico sobrepasado al cliente</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="overtraffic_notify_client" name="overtraffic_notify_client" value="y" checked aria-label="Enviar notificación de tráfico sobrepasado al cliente">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Disable websites that exceed traffic limit</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="overtraffic_disable_web" name="overtraffic_disable_web" value="y" checked aria-label="Disable websites that exceed traffic limit">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="overquota_notify_threshold" class="col-sm-3 control-label">Quota warning usage level</label>
+                <div class="col-sm-6"><input type="text" name="overquota_notify_threshold" id="overquota_notify_threshold" value="90" class="form-control" aria-label="Quota warning usage level" data-demo-record-values="[&quot;90&quot;, &quot;90&quot;, &quot;90&quot;]"></div>
+                <div class="col-sm-3 input-sm">%</div>
+            </div>
+			<div class="form-group">
+                <label class="col-sm-3 control-label">Enviar advertencias de cuota excedida al administrador</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="overquota_notify_admin" name="overquota_notify_admin" value="y" checked aria-label="Enviar advertencias de cuota excedida al administrador">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Send quota warnings to reseller</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="overquota_notify_reseller" name="overquota_notify_reseller" value="y" checked aria-label="Send quota warnings to reseller">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Enviar advertencias de cuota excedida al cliente</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="overquota_notify_client" name="overquota_notify_client" value="y" checked aria-label="Enviar advertencias de cuota excedida al cliente">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="overquota_db_notify_threshold" class="col-sm-3 control-label">DB quota warning usage level</label>
+                <div class="col-sm-6"><input type="text" name="overquota_db_notify_threshold" id="overquota_db_notify_threshold" value="90" class="form-control" aria-label="DB quota warning usage level" data-demo-record-values="[&quot;90&quot;, &quot;90&quot;, &quot;90&quot;]"></div>
+                <div class="col-sm-3 input-sm">%</div>
+            </div>
+			<div class="form-group">
+				<label class="col-sm-3 control-label">Enviar advertencias de cuota de base de datos al administrador</label>
+				<div class="col-sm-9">
+					<input type="checkbox" id="overquota_db_notify_admin" name="overquota_db_notify_admin" value="y" checked aria-label="Enviar advertencias de cuota de base de datos al administrador">
+				 </div>
+			</div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Send DB quota warnings to reseller</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="overquota_db_notify_reseller" name="overquota_db_notify_reseller" value="y" checked aria-label="Send DB quota warnings to reseller">
+                </div>
+            </div>
+			<div class="form-group">
+				<label class="col-sm-3 control-label">Enviar advertencias de cuota de base de datos a los clientes</label>
+				<div class="col-sm-9">
+					<input type="checkbox" id="overquota_db_notify_client" name="overquota_db_notify_client" value="y" checked aria-label="Enviar advertencias de cuota de base de datos a los clientes">
+				 </div>
+			</div>
+            <div class="form-group">
+                <label for="overquota_notify_freq" class="col-sm-3 control-label">Enviar advertencia de cuota cada X días</label>
+                <div class="col-sm-6"><input type="text" name="overquota_notify_freq" id="overquota_notify_freq" value="7" class="form-control" aria-label="Enviar advertencia de cuota cada X días" data-demo-record-values="[&quot;7&quot;, &quot;7&quot;, &quot;7&quot;]"></div><div class="col-sm-3 input-sm">&nbsp;0 = enviar mensaje solo una vez, sin volver a notificar
+            </div></div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Enviar al cliente información de cuota correcta</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="overquota_notify_onok" name="overquota_notify_onok" value="y" aria-label="Enviar al cliente información de cuota correcta">
+                </div>
+            </div>
+	  
+	  </div>
+	</div>
+  </div>
+  <div class="panel panel-default">
+    <div class="panel-heading" role="tab" id="headingSSL">
+      <h4 class="panel-title">
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseSSL" aria-expanded="false" aria-controls="collapseSSL">
+          Opciones de SSL
+        </a>
+      </h4>
+    </div>
+    <div id="collapseSSL" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingSSL">
+      <div class="panel-body">
+	  
+	                  <div class="form-group">
+                    <label class="col-sm-3 control-label">Habilitar SNI</label>
+                    <div class="col-sm-9">
+                        <input type="checkbox" id="enable_sni" name="enable_sni" value="y" checked aria-label="Habilitar SNI">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="CA_path" class="col-sm-3 control-label">Ruta a CA</label>
+                    <div class="col-sm-9"><input type="text" name="CA_path" id="CA_path" value="" autocomplete="new-password" class="form-control" aria-label="Ruta a CA" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="CA_pass" class="col-sm-3 control-label">Frase de contraseña de CA</label>
+                    <div class="col-sm-9"><input type="password" name="CA_pass" id="CA_pass" value="" autocomplete="new-password" class="form-control" aria-label="Frase de contraseña de CA" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+				<div class="form-group">
+					<label class="col-sm-3 control-label">Skip Lets Encrypt Check</label>
+					<div class="col-sm-9"><input type="checkbox" id="skip_le_check" name="skip_le_check" value="y" aria-label="Skip Lets Encrypt Check"></div>
+				</div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Certificate signature type</label>
+                    <div class="col-sm-9"><select name="le_signature_type" id="le_signature_type" class="form-control" aria-label="Certificate signature type"><option value="RSA">RSA (RSA encryption with SHA 256)</option><option value="ECDSA" selected>ECDSA (Elliptic Curve Digital Signature Algorithm)</option></select></div>
+                </div>
+                <div class="form-group">
+                    <label for="le_server_hostname_cert" class="col-sm-3 control-label">Certificate of a website named like the server host name</label>
+                    <div class="col-sm-9"><select name="le_server_hostname_cert" id="le_server_hostname_cert" class="form-control" aria-label="Certificate of a website named like the server host name"><option value="n" selected>Off (the website has its own certificate files)</option><option value="server">Server certificate (the website files link to it)</option><option value="website">Website certificate (the server certificate files link to it)</option></select><p class="help-block">acme.sh only. Shares the Let&#x27;s Encrypt certificate of the website named like the host name of this server with the control panel, Postfix, Dovecot and Pure-FTPd (/usr/local/ispconfig/interface/ssl/ispserver.crt and ispserver.key). Off leaves the server certificate files as they are; a server certificate that the installer created with acme.sh for the same name is then no longer renewed. With &#x27;Website certificate&#x27; the server key is stored in the website and its backups; change the setting before the website is deleted or renamed.</p></div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-9 col-sm-offset-3"><label class="control-label control-label-plain"><input type="checkbox" id="le_delete_on_site_remove" name="le_delete_on_site_remove" value="y" checked aria-label="Delete Let&#x27;s Encrypt certificate on website removal">  Delete Let&#x27;s Encrypt certificate on website removal</label></div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-9 col-sm-offset-3"><label class="control-label control-label-plain"><input type="checkbox" id="le_auto_cleanup" name="le_auto_cleanup" value="y" checked aria-label="Automatically purge unused Let&#x27;s Encrypt certificates"> Automatically purge unused Let&#x27;s Encrypt certificates</label></div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-9 col-sm-offset-3"><label class="control-label control-label-plain"><input type="checkbox" id="le_revoke_before_delete" name="le_revoke_before_delete" value="y" checked aria-label="Revoke a certificate before deleting it (prevents Let&#x27;s Encrypt renewal warnings)"> Revoke a certificate before deleting it (prevents Let&#x27;s Encrypt renewal warnings)</label></div>
+                </div>
+                <div class="form-group">
+                    <label for="le_auto_cleanup_denylist" class="col-sm-3 control-label">Domains that should never be purged</label>
+                    <div class="col-sm-9">
+                        <input type="text" name="le_auto_cleanup_denylist" id="le_auto_cleanup_denylist" value="[server_name]" class="form-control" aria-label="Domains that should never be purged" data-demo-record-values="[&quot;[server_name]&quot;, &quot;[server_name]&quot;, &quot;[server_name]&quot;]">
+                        <br>Comma separated list of domain globs that should not be purged. <br>E.g. &lt;code&gt;mail.*, externally-managed.example.com&lt;/code&gt; <br>Placeholders: <a href="#" class="addPlaceholder" title="panel01.demo.test" data-demo-action="simulate">[server_name]</a>
+                    </div>
+                </div>
+	  
+	  </div>
+	</div>
+  </div>
+  <div class="panel panel-default">
+    <div class="panel-heading" role="tab" id="headingPerms">
+      <h4 class="panel-title">
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapsePerms" aria-expanded="false" aria-controls="collapsePerms">
+          Permisos
+        </a>
+      </h4>
+    </div>
+    <div id="collapsePerms" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingPerms">
+      <div class="panel-body">
+	  
+                <div class="form-group">
+                    <label class="col-sm-3 control-label"></label>
+                    <div class="col-sm-9">
+                        <select name="web_folder_permission" id="web_folder_permission" class="form-control" aria-label="Default permission for the web folder"><option value="0710" selected>0710</option><option value="0711">0711</option><option value="0750">0750</option><option value="0751">0751</option></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Establecer permisos de carpetas al actualizar</label>
+                    <div class="col-sm-9">
+                        <input type="checkbox" id="set_folder_permissions_on_update" name="set_folder_permissions_on_update" value="y" aria-label="Establecer permisos de carpetas al actualizar">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Hacer inalterables las carpetas web (atributos extendidos)</label>
+                    <div class="col-sm-9">
+                        <input type="checkbox" id="web_folder_protection" name="web_folder_protection" value="y" checked aria-label="Hacer inalterables las carpetas web (atributos extendidos)">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Añadir usuarios web al grupo -sshusers-</label>
+                    <div class="col-sm-9">
+                        <input type="checkbox" id="add_web_users_to_sshusers_group" name="add_web_users_to_sshusers_group" value="y" checked aria-label="Añadir usuarios web al grupo -sshusers-">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Vincular userid de Linux con webid</label>
+                    <div class="col-sm-9">
+                        <input type="checkbox" id="connect_userid_to_webid" name="connect_userid_to_webid" value="y" aria-label="Vincular userid de Linux con webid">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="connect_userid_to_webid_start" class="col-sm-3 control-label">ID de inicio para vínculo de userid/webid</label>
+                    <div class="col-sm-9"><input type="text" name="connect_userid_to_webid_start" id="connect_userid_to_webid_start" value="10000" class="form-control" aria-label="ID de inicio para vínculo de userid/webid" data-demo-record-values="[&quot;10000&quot;, &quot;10000&quot;, &quot;10000&quot;]"></div></div>
+
+	  
+	  </div>
+	</div>
+  </div>
+  <div class="panel panel-default">
+    <div class="panel-heading" role="tab" id="headingPHP">
+      <h4 class="panel-title">
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapsePHP" aria-expanded="false" aria-controls="collapsePHP">
+          Opciones de PHP
+        </a>
+      </h4>
+    </div>
+    <div id="collapsePHP" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingPHP">
+      <div class="panel-body">
+      
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Hide Default PHP-Version in selectbox</label>
+                    <div class="col-sm-9">
+                        <input type="checkbox" id="php_default_hide" name="php_default_hide" value="y" aria-label="Hide Default PHP-Version in selectbox">
+                    </div>
+                </div>
+				<div class="form-group">
+                    <label for="php_default_name" class="col-sm-3 control-label">Description Default PHP-Version</label>
+                    <div class="col-sm-9"><input type="text" name="php_default_name" id="php_default_name" value="Default" class="form-control" aria-label="Description Default PHP-Version" data-demo-record-values="[&quot;Default&quot;, &quot;Default&quot;, &quot;Default&quot;]"></div></div>
+			    <div class="form-group apache">
+                    <label for="php_ini_path_apache" class="col-sm-3 control-label">Ruta a php.ini de Apache</label>
+                    <div class="col-sm-9"><input type="text" name="php_ini_path_apache" id="php_ini_path_apache" value="" class="form-control" aria-label="Ruta a php.ini de Apache" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+                <div class="form-group apache">
+                    <label for="php_ini_path_cgi" class="col-sm-3 control-label">Ruta a php.ini de CGI</label>
+                    <div class="col-sm-9"><input type="text" name="php_ini_path_cgi" id="php_ini_path_cgi" value="" class="form-control" aria-label="Ruta a php.ini de CGI" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="php_fpm_init_script" class="col-sm-3 control-label">Archivo de arranque de PHP-FPM</label>
+                    <div class="col-sm-9"><input type="text" name="php_fpm_init_script" id="php_fpm_init_script" value="php8.4-fpm" class="form-control" aria-label="Archivo de arranque de PHP-FPM" data-demo-record-values="[&quot;php8.4-fpm&quot;, &quot;php8.4-fpm&quot;, &quot;php8.4-fpm&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="php_fpm_ini_path" class="col-sm-3 control-label">Ruta al archivo php.ini de PHP-FPM</label>
+                    <div class="col-sm-9"><input type="text" name="php_fpm_ini_path" id="php_fpm_ini_path" value="" class="form-control" aria-label="Ruta al archivo php.ini de PHP-FPM" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="php_fpm_pool_dir" class="col-sm-3 control-label">Carpeta de procesos de PHP-FPM</label>
+                    <div class="col-sm-9"><input type="text" name="php_fpm_pool_dir" id="php_fpm_pool_dir" value="/etc/php/8.4/fpm/pool.d" class="form-control" aria-label="Carpeta de procesos de PHP-FPM" data-demo-record-values="[&quot;/etc/php/8.4/fpm/pool.d&quot;, &quot;/etc/php/8.4/fpm/pool.d&quot;, &quot;/etc/php/8.4/fpm/pool.d&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="php_fpm_start_port" class="col-sm-3 control-label">Puerto de inicio de PHP-FPM</label>
+                    <div class="col-sm-9"><input type="text" name="php_fpm_start_port" id="php_fpm_start_port" value="8080" class="form-control" aria-label="Puerto de inicio de PHP-FPM" data-demo-record-values="[&quot;8080&quot;, &quot;8080&quot;, &quot;8080&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="php_fpm_socket_dir" class="col-sm-3 control-label">Directorio para el socket de PHP-FPM</label>
+                    <div class="col-sm-9"><input type="text" name="php_fpm_socket_dir" id="php_fpm_socket_dir" value="/var/lib/php8.4-fpm" class="form-control" aria-label="Directorio para el socket de PHP-FPM" data-demo-record-values="[&quot;/var/lib/php8.4-fpm&quot;, &quot;/var/lib/php8.4-fpm&quot;, &quot;/var/lib/php8.4-fpm&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="php_open_basedir" class="col-sm-3 control-label">open_basedir para PHP</label>
+                    <div class="col-sm-9"><input type="text" name="php_open_basedir" id="php_open_basedir" value="" class="form-control" aria-label="open_basedir para PHP" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="php_ini_check_minutes" class="col-sm-3 control-label">Comprobar cambios en php.ini cada X minutos</label>
+                    <div class="col-sm-6"><input type="text" name="php_ini_check_minutes" id="php_ini_check_minutes" value="1" class="form-control" aria-label="Comprobar cambios en php.ini cada X minutos" data-demo-record-values="[&quot;1&quot;, &quot;1&quot;, &quot;1&quot;]"></div><div class="col-sm-3 input-sm"> &nbsp;0 = no comprobar
+                </div></div>
+                <div class="form-group">
+                    <label for="php_handler" class="col-sm-3 control-label">Controlador PHP por defecto</label>
+                    <div class="col-sm-9"><select name="php_handler" id="php_handler" class="form-control" aria-label="Controlador PHP por defecto"><option value="no">Deshabilitado</option><option value="fast-cgi" selected>Fast CGI</option><option value="cgi">CGI</option><option value="mod">Mod PHP</option><option value="suphp">SuPHP</option><option value="php-fpm">PHP FPM</option><option value="hhvm">HHVM</option></select></div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Default chrooted PHP-FPM</label>
+                    <div class="col-sm-9">
+                        <input type="checkbox" id="php_fpm_default_chroot" name="php_fpm_default_chroot" value="y" aria-label="Default chrooted PHP-FPM">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Install incron trigger file to reload PHP-FPM</label>
+                    <div class="col-sm-9">
+                        <input type="checkbox" id="php_fpm_incron_reload" name="php_fpm_incron_reload" value="y" aria-label="Install incron trigger file to reload PHP-FPM">
+                    </div>
+                </div>
+				<div class="form-group">
+                <label class="col-sm-3 control-label">PHP-FPM reload mode</label>
+                <div class="col-sm-9"><select name="php_fpm_reload_mode" id="php_fpm_reload_mode" class="form-control" aria-label="PHP-FPM reload mode"><option value="reload" selected>Reload</option><option value="restart">Restart</option></select></div>
+            </div>
+	  
+	  </div>
+	</div>
+  </div>
+  <div class="panel panel-default">
+    <div class="panel-heading" role="tab" id="headingApps">
+      <h4 class="panel-title">
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseApps" aria-expanded="false" aria-controls="collapseApps">
+          Opciones del hosting virtual de aplicaciones
+        </a>
+      </h4>
+    </div>
+    <div id="collapseApps" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingApps">
+      <div class="panel-body">
+	  
+	  				<div class="form-group">
+					<label for="apps_vhost_enabled" class="col-sm-3 control-label">Host virtual de aplicaciones habilitado</label>
+					<div class="col-sm-9"><input type="checkbox" id="apps_vhost_enabled" name="apps_vhost_enabled" value="y" checked aria-label="Host virtual de aplicaciones habilitado"></div></div>
+                <div class="form-group">
+                    <label for="apps_vhost_port" class="col-sm-3 control-label">Puerto para host virtual de aplicaciones</label>
+                    <div class="col-sm-9"><input type="text" name="apps_vhost_port" id="apps_vhost_port" value="8081" class="form-control" aria-label="Puerto para host virtual de aplicaciones" data-demo-record-values="[&quot;8081&quot;, &quot;8081&quot;, &quot;8081&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="apps_vhost_ip" class="col-sm-3 control-label">Ip para host virtual de aplicaciones</label>
+                    <div class="col-sm-9"><input type="text" name="apps_vhost_ip" id="apps_vhost_ip" value="_default_" class="form-control" aria-label="Ip para host virtual de aplicaciones" data-demo-record-values="[&quot;_default_&quot;, &quot;_default_&quot;, &quot;_default_&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="apps_vhost_servername" class="col-sm-3 control-label">Dominio para host virtual de aplicaciones</label>
+                    <div class="col-sm-9"><input type="text" name="apps_vhost_servername" id="apps_vhost_servername" value="" class="form-control" aria-label="Dominio para host virtual de aplicaciones" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+
+	  
+	  </div>
+	</div>
+  </div>
+  <div class="panel panel-default">
+    <div class="panel-heading" role="tab" id="headingAWStats">
+      <h4 class="panel-title">
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseAWStats" aria-expanded="false" aria-controls="collapseAWStats">
+          Opciones de AWStats
+        </a>
+      </h4>
+    </div>
+    <div id="collapseAWStats" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingAWStats">
+      <div class="panel-body">
+	  
+	  <div class="form-group">
+                    <label for="awstats_conf_dir" class="col-sm-3 control-label">Carpeta de configuración de awstats</label>
+                    <div class="col-sm-9"><input type="text" name="awstats_conf_dir" id="awstats_conf_dir" value="" class="form-control" aria-label="Carpeta de configuración de awstats" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="awstats_data_dir" class="col-sm-3 control-label">Carpeta de datos de awstats</label>
+                    <div class="col-sm-9"><input type="text" name="awstats_data_dir" id="awstats_data_dir" value="" class="form-control" aria-label="Carpeta de datos de awstats" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="awstats_pl" class="col-sm-3 control-label">Archivo awstats.pl</label>
+                    <div class="col-sm-9"><input type="text" name="awstats_pl" id="awstats_pl" value="" class="form-control" aria-label="Archivo awstats.pl" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+                <div class="form-group">
+                    <label for="awstats_buildstaticpages_pl" class="col-sm-3 control-label">Archivo awstats_buildstaticpages.pl</label>
+                    <div class="col-sm-9"><input type="text" name="awstats_buildstaticpages_pl" id="awstats_buildstaticpages_pl" value="" class="form-control" aria-label="Archivo awstats_buildstaticpages.pl" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+
+	  
+	  </div>
+	</div>
+  </div>
+</div>
+
+        <input type="hidden" name="id" value="1">
+
+        <div class="clear"><div class="right">
+            <button class="btn btn-default formbutton-success" type="button" value="Guardar" data-demo-action="save">Guardar</button>
+            <button class="btn btn-default formbutton-default" type="button" value="Cancelar" data-demo-link="admin--server_config_list.html">Cancelar</button>
+        </div></div>
+
+</div></div></div></div></form>
+<details class="demo-source"><summary>Acerca de esta vista</summary><p>Vista estática de la copia local de ISPConfig 3.3dev. Los campos y recursos visuales provienen de sus plantillas. Los datos y estados son ficticios; los botones de operación se simulan en memoria.</p><p>Origen: <code>interface/web/admin/templates/server_config_web_edit.htm</code></p></details>
+</main></div><footer id="footer">powered by ISPConfig · Vista HTML sin conexión · <a href="../LEEME.html">Instrucciones y alcance</a> · <button type="button" id="demo-reset">Restablecer esta vista</button></footer>
+</div></div></div><div id="demo-toast" role="status" aria-live="polite" hidden></div>
+<dialog id="demo-dialog" aria-labelledby="demo-dialog-title"><h2 id="demo-dialog-title">Eliminar registro ficticio</h2><p>El registro se ocultará de esta vista hasta recargar la página.</p><div><button type="button" class="btn btn-default" data-dialog="cancel">Cancelar</button> <button type="button" class="btn btn-danger" data-dialog="confirm">Eliminar de la demo</button></div></dialog>
+<script src="../assets/catalog.js"></script><script src="../assets/demo.js"></script></body></html>

@@ -1,0 +1,9 @@
+<?php
+$wb['faq_faq_txt'] = 'Često postavljana pitanja (FAQ)';
+$wb['faq_question_txt'] = 'Pitanje';
+$wb['faq_answer_txt'] = 'Odgovor';
+$wb['faq_section_txt'] = 'Rubrika';
+$wb['recipient_id_is_not_integer'] = 'Invalid section.';
+$wb['subject_is_empty'] = 'The question can not be empty.';
+$wb['message_is_empty'] = 'The answer can not be empty.';
+?>

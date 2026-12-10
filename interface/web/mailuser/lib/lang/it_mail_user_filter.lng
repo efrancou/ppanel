@@ -1,0 +1,29 @@
+<?php
+$wb['rulename_txt'] = 'Nome';
+$wb['action_txt'] = 'Azione';
+$wb['target_txt'] = 'Cartella';
+$wb['active_txt'] = 'Attivo';
+$wb['rulename_error_empty'] = 'Nome vuoto.';
+$wb['searchterm_is_empty'] = 'Termine di ricerca vuoto.';
+$wb['searchterm_regex_error'] = 'The search term is not a valid regular expression.';
+$wb['searchterm_size_error'] = 'The email size must be a number, optionally followed by k (KB) or m (MB).';
+$wb['source_txt'] = 'Sorgente';
+$wb['target_error_regex'] = 'Il target può contenere solo i seguenti caratteri: a-z, 0-9, -, ., _, &, /, e {space}';
+$wb['limit_mailfilter_txt'] = 'Numero filtri mail raggiunto.';
+$wb['subject_txt'] = 'Soggetto';
+$wb['from_txt'] = 'Da';
+$wb['to_txt'] = 'A';
+$wb['contains_txt'] = 'Contiene';
+$wb['is_txt'] = 'è';
+$wb['begins_with_txt'] = 'Inizia con';
+$wb['ends_with_txt'] = 'Termina con';
+$wb['move_to_txt'] = 'Sposta in';
+$wb['regex_txt'] = 'Matches Regex';
+$wb['delete_txt'] = 'Elimina';
+$wb['mailbox_filter_txt'] = 'Mailbox filtro';
+$wb['header_txt'] = 'Intestazione';
+$wb['size_over_txt'] = 'dimensione Email sopra (MB)';
+$wb['size_under_txt'] = 'dimensione Email sotto (KB)';
+$wb['target_error_path'] = 'The target folder must not start with / and must not contain empty, . or .. path parts.';
+$wb['searchterm_regex_maildrop_error'] = 'The mail filter of this server does not support regular expressions.';
+?>

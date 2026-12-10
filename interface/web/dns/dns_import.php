@@ -1,0 +1,823 @@
+<?php
+
+/*
+Copyright (c) 2008, Till Brehm, projektfarm Gmbh
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+    * Neither the name of ISPConfig nor the names of its contributors
+      may be used to endorse or promote products derived from this software without
+      specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+
+require_once '../../lib/config.inc.php';
+require_once '../../lib/app.inc.php';
+
+//* Check permissions for module
+$app->auth->check_module_permissions('dns');
+
+$msg = [];
+$warn = [];
+$error = [];
+
+// Loading the template
+$app->uses('tform,tpl,validate_dns');
+$app->tpl->newTemplate("form.tpl.htm");
+$app->tpl->setInclude('content_tpl', 'templates/dns_import.htm');
+$app->load_language_file('/web/dns/lib/lang/'.$_SESSION['s']['language'].'_dns_wizard.lng');
+
+// Check if dns record limit has been reached. We will check only users, not admins
+if($_SESSION["s"]["user"]["typ"] == 'user') {
+	$app->tform->formDef['db_table_idx'] = 'id';
+	$app->tform->formDef['db_table'] = 'dns_soa';
+	if(!$app->tform->checkClientLimit('limit_dns_zone')) {
+		$app->error($app->lng('limit_dns_zone_txt'));
+	}
+	if(!$app->tform->checkResellerLimit('limit_dns_zone')) {
+		$app->error('Reseller: '.$app->lng('limit_dns_zone_txt'));
+	}
+}
+
+// import variables
+$template_id = (isset($_POST['template_id']))?$app->functions->intval($_POST['template_id']):0;
+//* clients import for their own group, resellers also for the groups of their clients
+if (isset($_POST['client_group_id']) && ($_SESSION["s"]["user"]["typ"] == 'admin' || $app->auth->is_allowed_client_group_id($_POST['client_group_id']))) {
+	$sys_groupid = $app->functions->intval($_POST['client_group_id']);
+} else {
+	$sys_groupid = $_SESSION["s"]["user"]["default_group"];
+}
+$domain = (isset($_POST['domain'])&&!empty($_POST['domain']))?$_POST['domain']:NULL;
+
+// Sanitize and validate domain input
+if($domain !== NULL) {
+	// Strip any HTML tags
+	$domain = strip_tags($domain);
+	$domain = rtrim($domain, '.');
+	// Validate domain format using PHP's built-in filter
+	// This ensures only valid DNS domain characters are accepted
+	if(filter_var($domain, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) === false) {
+		$domain = NULL;
+		$error[] = 'Invalid domain name format. Please enter a valid domain name.';
+	}
+}
+
+$settings = $app->getconf->get_global_config('dns');
+$external_slave_servers = $settings['dns_external_slave_fqdn'];
+
+// get the correct server_id
+if (isset($_POST['server_id'])) {
+	$server_id = $app->functions->intval($_POST['server_id']);
+	$post_server_id = true;
+} elseif (isset($_POST['server_id_value'])) {
+	$server_id = $app->functions->intval($_POST['server_id_value']);
+	$post_server_id = true;
+} else {
+	$server_id = $app->functions->intval($settings['default_dnsserver']);
+	$post_server_id = false;
+}
+
+$ignore_ns_records = (isset($_POST['ignore_ns_records']))?$app->functions->intval($_POST['ignore_ns_records']):0;
+
+// Load the templates
+$records = $app->db->queryAllRecords("SELECT * FROM dns_template WHERE visible = 'Y'");
+$template_id_option = '';
+$n = 0;
+foreach($records as $rec){
+	$checked = ($rec['template_id'] == $template_id)?' SELECTED':'';
+	$template_id_option .= '<option value="'.$rec['template_id'].'"'.$checked.'>'.htmlspecialchars($rec['name']).'</option>';
+	if($n == 0 && $template_id == 0) $template_id = $rec['template_id'];
+	$n++;
+}
+unset($n);
+$app->tpl->setVar("template_id_option", $template_id_option);
+
+// If the user is administrator
+if($_SESSION['s']['user']['typ'] == 'admin') {
+
+	// Load the list of servers
+	$records = $app->db->queryAllRecords("SELECT server_id, server_name FROM server WHERE mirror_server_id = 0 AND dns_server = 1 ORDER BY server_name");
+	$server_id_option = '';
+	foreach($records as $rec){
+		$checked = ($rec['server_id'] == $server_id)?' SELECTED':'';
+		$server_id_option .= '<option value="'.$rec['server_id'].'"'.$checked.'>'.$rec['server_name'].'</option>';
+	}
+	$app->tpl->setVar("server_id", $server_id_option);
+
+	// load the list of clients
+	$sql = "SELECT sys_group.groupid, sys_group.name, CONCAT(IF(client.company_name != '', CONCAT(client.company_name, ' :: '), ''), client.contact_name, ' (', client.username, IF(client.customer_no != '', CONCAT(', ', client.customer_no), ''), ')') as contactname FROM sys_group, client WHERE sys_group.client_id = client.client_id AND sys_group.client_id > 0 ORDER BY client.company_name, client.contact_name, sys_group.name";
+	$clients = $app->db->queryAllRecords($sql);
+	$clients = $app->functions->htmlentities($clients);
+	$client_select = '';
+	if($_SESSION["s"]["user"]["typ"] == 'admin') $client_select .= "<option value='0'></option>";
+	if(is_array($clients)) {
+		foreach( $clients as $client) {
+			$selected = ($client["groupid"] == $sys_groupid)?'SELECTED':'';
+			$client_select .= "<option value='$client[groupid]' $selected>$client[contactname]</option>\r\n";
+		}
+	}
+
+	$app->tpl->setVar("client_group_id", $client_select);
+}
+
+if ($_SESSION["s"]["user"]["typ"] != 'admin' && $app->auth->has_clients($_SESSION['s']['user']['userid'])) {
+
+	// Get the limits of the client
+	$client_group_id = intval($_SESSION["s"]["user"]["default_group"]);
+	$client = $app->db->queryOneRecord("SELECT client.client_id, client.contact_name, CONCAT(IF(client.company_name != '', CONCAT(client.company_name, ' :: '), ''), client.contact_name, ' (', client.username, IF(client.customer_no != '', CONCAT(', ', client.customer_no), ''), ')') as contactname, sys_group.name FROM sys_group, client WHERE sys_group.client_id = client.client_id and sys_group.groupid = ?", $client_group_id);
+	$client = $app->functions->htmlentities($client);
+
+	// load the list of clients
+	$sql = "SELECT sys_group.groupid, sys_group.name, CONCAT(IF(client.company_name != '', CONCAT(client.company_name, ' :: '), ''), client.contact_name, ' (', client.username, IF(client.customer_no != '', CONCAT(', ', client.customer_no), ''), ')') as contactname FROM sys_group, client WHERE sys_group.client_id = client.client_id AND client.parent_client_id = ? ORDER BY client.company_name, client.contact_name, sys_group.name";
+	$clients = $app->db->queryAllRecords($sql, $client['client_id']);
+	$clients = $app->functions->htmlentities($clients);
+	$tmp = $app->db->queryOneRecord("SELECT groupid FROM sys_group WHERE client_id = ?", $client['client_id']);
+	$client_select = '<option value="'.$tmp['groupid'].'">'.$client['contactname'].'</option>';
+	if(is_array($clients)) {
+		foreach( $clients as $client) {
+			$selected = ($client["groupid"] == $sys_groupid)?'SELECTED':'';
+			$client_select .= "<option value='$client[groupid]' $selected>$client[contactname]</option>\r\n";
+		}
+	}
+
+	$app->tpl->setVar("client_group_id", $client_select);
+}
+
+if($_SESSION["s"]["user"]["typ"] != 'admin')
+{
+	$client_group_id = $_SESSION["s"]["user"]["default_group"];
+	$client_dns = $app->db->queryOneRecord("SELECT dns_servers FROM sys_group, client WHERE sys_group.client_id = client.client_id and sys_group.groupid = ?", $client_group_id);
+
+	$client_dns['dns_servers_ids'] = explode(',', $client_dns['dns_servers']);
+
+	$only_one_server = count($client_dns['dns_servers_ids']) === 1;
+	$app->tpl->setVar('only_one_server', $only_one_server);
+
+	if ($only_one_server) {
+		$app->tpl->setVar('server_id_value', $client_dns['dns_servers_ids'][0]);
+	}
+
+	$sql = "SELECT server_id, server_name FROM server WHERE server_id IN ?";
+	$dns_servers = $app->db->queryAllRecords($sql, $client_dns['dns_servers_ids']);
+
+	$options_dns_servers = "";
+
+	foreach ($dns_servers as $dns_server) {
+		$options_dns_servers .= "<option value='$dns_server[server_id]'>$dns_server[server_name]</option>";
+	}
+
+	$app->tpl->setVar("server_id", $options_dns_servers);
+	unset($options_dns_servers);
+
+}
+
+/*
+ * Now we have to check, if we should use the domain-module to select the domain
+ * or not
+ */
+$app->uses('ini_parser,getconf');
+$settings = $app->getconf->get_global_config('domains');
+if ($settings['use_domain_module'] == 'y') {
+	/*
+	 * The domain-module is in use.
+	*/
+	$domains = $app->tools_sites->getDomainModuleDomains("dns_soa");
+	/*
+	 * We can leave domain empty if domain is filename
+	*/
+	$domain_select = "<option value=''></option>\r\n";
+	if(is_array($domains) && sizeof($domains) > 0) {
+		/* We have domains in the list, so create the drop-down-list */
+		foreach( $domains as $d) {
+			$domain_select .= "<option value=" . $d['domain_id'] ;
+			if ($d['domain_id'] == $_POST['domain']) {
+				$domain_select .= " selected";
+				$selected_domain = $d['domain'];
+			}
+			$domain_select .= ">" . $app->functions->idn_decode($d['domain']) . ".</option>\r\n";
+		}
+	}
+	$app->tpl->setVar("domain_option", $domain_select);
+	/* check if the selected domain can be used! */
+	if ($selected_domain) {
+		$domain_check = $app->tools_sites->checkDomainModuleDomain($selected_domain);
+		if(!$domain_check) {
+			// invalid domain selected
+			$domain = NULL;
+		} else {
+			$domain = $domain_check;
+		}
+	}
+	$domain = $selected_domain;
+}
+
+$lng_file = 'lib/lang/'.$app->functions->check_language($_SESSION['s']['language']).'_dns_import.lng';
+include $lng_file;
+$app->tpl->setVar($wb);
+
+/** Returns shortest name for an owner with giving $origin in effect */
+function origin_name( $owner, $origin ) {
+	if ($owner == "@") { return ''; }
+	if ($owner == "*") { return $owner; }
+	if ($owner == "") { return $origin; }
+	if ($origin == "") { return $owner; }
+	if (substr($owner, -1) == ".") {
+		if (substr($origin, -1) == ".") {
+			return substr_replace( $owner, '', 0 - (strlen($origin) + 1) );
+		} else {
+			return $owner;
+		}
+	}
+	if ($origin == ".") {
+		return $owner . '.';
+	}
+	if (substr($origin, -1) != ".") {
+		// should be an erorr,
+		// only "." terminated $origin can be handled determinately
+		return $owner . '.' . $origin;
+	}
+	return $owner;
+
+}
+
+/** Removes the comment, parentheses and repeated blanks outside of quoted strings, $depth counts the open parentheses */
+function dns_import_clean_line( $line, &$depth ) {
+	$out = '';
+	$quoted = false;
+	$len = strlen($line);
+	for ($i = 0; $i < $len; $i++) {
+		$c = $line[$i];
+		if ($c == '\\') {
+			$out .= substr($line, $i, 2);
+			$i++;
+			continue;
+		}
+		if ($quoted) {
+			$out .= $c;
+			if ($c == '"') $quoted = false;
+			continue;
+		}
+		if ($c == ';') break;
+		if ($c == '(') $depth++;
+		if ($c == ')') $depth--;
+		if ($c == '(' || $c == ')' || ctype_space($c)) {
+			if (substr($out, -1) != ' ') $out .= ' ';
+			continue;
+		}
+		if ($c == '"') $quoted = true;
+		$out .= $c;
+	}
+	return rtrim($out);
+}
+
+/** Returns full name for an owner with given $origin in effect */
+function fqdn_name( $owner, $origin ) {
+	if (substr($owner, -1) == ".") {
+		return $owner;
+	}
+	$name = origin_name( $owner, $origin );
+	return $name . (strlen($name) > 0 ? "." : "") . $origin;
+}
+
+// Import the zone-file
+//if(1=="1")
+if(isset($_FILES['file']['name']) && is_uploaded_file($_FILES['file']['tmp_name'])){
+	$app->auth->csrf_token_check();
+	$valid_zone_file = FALSE;
+
+	$sql = "SELECT server_name FROM `server` WHERE server_id=? OR mirror_server_id=? ORDER BY server_name ASC";
+	$servers = $app->db->queryAllRecords($sql, $server_id, $server_id);
+	for ($i=0;$i<count($servers);$i++)
+	{
+		if (substr($servers[$i]['server_name'], strlen($servers[$i]['server_name'])-1) != ".")
+		{
+			$servers[$i]['server_name'] .= ".";
+		}
+	}
+	if (!empty($external_slave_servers)) {
+		$external_servers = preg_split('/[\s,]+/', $external_slave_servers);
+		foreach($external_servers as $e) {
+			$servers[]['server_name'] = rtrim($e, '.') . '.';
+		}
+	}
+
+	$lines = file($_FILES['file']['tmp_name']);
+
+	// Remove empty lines, comments, parentheses and repeated blanks outside of quoted strings
+	// and join a record written over several lines in parentheses into one line (the SOA record is read line by line)
+	$new_lines = array();
+	$open_line = '';
+	$depth = 0;
+	foreach($lines as $line){
+		$line = rtrim($line);
+		$line = preg_replace('/^\s+/', ' ', $line);
+		if ($line == '' || substr($line, 0, 1) == ';') continue;
+		$line = dns_import_clean_line($line, $depth);
+		if ($open_line != '') {
+			if (trim($line) != '') $open_line .= ' ' . ltrim($line);
+			if ($depth > 0) continue;
+			$line = $open_line;
+			$open_line = '';
+		} elseif ($depth > 0 && $line != '' && !in_array('soa', explode(' ', strtolower($line)))) {
+			$open_line = $line;
+			continue;
+		}
+		$depth = 0;
+		if ($line != '') $new_lines[] = $line;
+	}
+	if ($open_line != '') $new_lines[] = $open_line;
+	unset($lines);
+	$lines = $new_lines;
+	unset($new_lines);
+
+	if ($domain !== NULL){
+		// SOA name will be the specified domain
+		$name = origin_name( $domain, '.' );
+	} else {
+		// SOA name will be read from SOA record
+		$name = '.';
+	}
+
+	$i = 0;
+	$ttl = 3600;
+	$soa_ttl = '86400';
+	$soa_array_key = -1;
+	$soa = array();
+	$soa['name'] = $name;
+	$origin = $name;
+	$owner = $name;
+	$r = 0;
+	$dns_rr = array();
+	$ns_record_included = FALSE;
+	$found_soa = FALSE;
+	foreach($lines as $line){
+
+		$parts = explode(' ', strip_tags($line));
+
+		// leading whitespace means same owner as previous record
+		if ($parts[0] == '') {
+			// SOA is (only) read from multiple lines
+			if($i > ($soa_array_key) && $i <= ($soa_array_key + 5)) {
+				array_shift($parts);
+			} else {
+				$parts[0] = $owner;
+			}
+		} elseif (strpos( $parts[0], '$' ) !== 0) {
+			$owner = fqdn_name( $parts[0], $origin );
+		}
+
+		// make owner, TTL, class and type lowercase, the record data keeps its case
+		$new_parts = array();
+		$is_data = false;
+		foreach($parts as $k => $part){
+		if(
+			!$is_data &&
+			(strpos($part, ';') === false) &&
+			(!preg_match("/^\"/", $part)) &&
+			(!preg_match("/\"$/", $part))
+		) {
+				$new_parts[] = strtolower($part);
+			} else {
+				$new_parts[] = $part;
+			}
+			// the first part after the owner that is not a TTL (with or without unit) or class is the type (or the value of a $ directive)
+			if($k > 0 && !preg_match('/^\d+[smhdw]?$/i', $part) && !in_array(strtolower($part), array('in', 'ch', 'hs'))) $is_data = true;
+		}
+		unset($parts);
+		$parts = $new_parts;
+		unset($new_parts);
+
+		// Set current $ORIGIN (note: value in file can be a name relative to current origin)
+		if($parts[0] == '$origin'){
+			$origin = fqdn_name( $parts[1], $origin );
+		}
+		// TTL
+		if($parts[0] == '$ttl'){
+			$time_format = strtolower(substr($parts[1], -1));
+			switch ($time_format) {
+			case 's':
+				$ttl = $app->functions->intval(substr($parts[1], 0, -1));
+				break;
+			case 'm':
+				$ttl = $app->functions->intval(substr($parts[1], 0, -1)) * 60;
+				break;
+			case 'h':
+				$ttl = $app->functions->intval(substr($parts[1], 0, -1)) * 3600;
+				break;
+			case 'd':
+				$ttl = $app->functions->intval(substr($parts[1], 0, -1)) * 86400;
+				break;
+			case 'w':
+				$ttl = $app->functions->intval(substr($parts[1], 0, -1)) * 604800;
+				break;
+			default:
+				$ttl = $app->functions->intval($parts[1]);
+			}
+			$soa_ttl = $ttl;
+			unset($time_format);
+		}
+		// SOA
+		if(in_array("soa", $parts)){
+			// Check for multiple SOA records in file
+			if($found_soa && $soa_array_key != -1){
+				// we could just skip any SOA which doesn't match the domain name,
+				// which would allow concating zone files (sub1.d.tld, sub2.d.tld, d.tld) together for import
+				$error[] = $wb['zone_file_multiple_soa'];
+				$valid_zone_file = FALSE;
+			} else {
+				$soa['mbox'] = array_pop($parts);
+
+				//$soa['ns'] = array_pop($parts);
+				$soa['ns'] = $servers[0]['server_name'];
+
+				// $parts[0] will always be owner name
+				$soa_domain = fqdn_name( $parts[0], $origin );
+
+				if ($domain !== NULL){
+					// domain was given, the SOA must be the one of this domain
+					if (strtolower($soa_domain) === strtolower(origin_name( $domain, '.' ))) {
+						$valid_zone_file = TRUE;
+					}
+				} else {
+					// domain not given, use domain from SOA
+					if($soa_domain != ".") {
+						$soa['name'] = $soa_domain;
+						$valid_zone_file = TRUE;
+					}
+				}
+
+				if(is_numeric($parts[1])){
+					$soa['ttl'] = $app->functions->intval($parts[1]);
+				} else {
+					$soa['ttl'] = $soa_ttl;
+				}
+
+				$found_soa = TRUE;
+				$soa_array_key = $i;
+			}
+		}
+		// SERIAL
+		if($i == ($soa_array_key + 1)) $soa['serial'] = $app->functions->intval($parts[0]);
+		// REFRESH
+		if($i == ($soa_array_key + 2)){
+			$time_format = strtolower(substr($parts[0], -1));
+			switch ($time_format) {
+			case 's':
+				$soa['refresh'] = $app->functions->intval(substr($parts[0], 0, -1));
+				break;
+			case 'm':
+				$soa['refresh'] = $app->functions->intval(substr($parts[0], 0, -1)) * 60;
+				break;
+			case 'h':
+				$soa['refresh'] = $app->functions->intval(substr($parts[0], 0, -1)) * 3600;
+				break;
+			case 'd':
+				$soa['refresh'] = $app->functions->intval(substr($parts[0], 0, -1)) * 86400;
+				break;
+			case 'w':
+				$soa['refresh'] = $app->functions->intval(substr($parts[0], 0, -1)) * 604800;
+				break;
+			default:
+				$soa['refresh'] = $app->functions->intval($parts[0]);
+			}
+			unset($time_format);
+		}
+		// RETRY
+		if($i == ($soa_array_key + 3)){
+			$time_format = strtolower(substr($parts[0], -1));
+			switch ($time_format) {
+			case 's':
+				$soa['retry'] = $app->functions->intval(substr($parts[0], 0, -1));
+				break;
+			case 'm':
+				$soa['retry'] = $app->functions->intval(substr($parts[0], 0, -1)) * 60;
+				break;
+			case 'h':
+				$soa['retry'] = $app->functions->intval(substr($parts[0], 0, -1)) * 3600;
+				break;
+			case 'd':
+				$soa['retry'] = $app->functions->intval(substr($parts[0], 0, -1)) * 86400;
+				break;
+			case 'w':
+				$soa['retry'] = $app->functions->intval(substr($parts[0], 0, -1)) * 604800;
+				break;
+			default:
+				$soa['retry'] = $app->functions->intval($parts[0]);
+			}
+			unset($time_format);
+		}
+		// EXPIRE
+		if($i == ($soa_array_key + 4)){
+			$time_format = strtolower(substr($parts[0], -1));
+			switch ($time_format) {
+			case 's':
+				$soa['expire'] = $app->functions->intval(substr($parts[0], 0, -1));
+				break;
+			case 'm':
+				$soa['expire'] = $app->functions->intval(substr($parts[0], 0, -1)) * 60;
+				break;
+			case 'h':
+				$soa['expire'] = $app->functions->intval(substr($parts[0], 0, -1)) * 3600;
+				break;
+			case 'd':
+				$soa['expire'] = $app->functions->intval(substr($parts[0], 0, -1)) * 86400;
+				break;
+			case 'w':
+				$soa['expire'] = $app->functions->intval(substr($parts[0], 0, -1)) * 604800;
+				break;
+			default:
+				$soa['expire'] = $app->functions->intval($parts[0]);
+			}
+			unset($time_format);
+		}
+		// MINIMUM
+		if($i == ($soa_array_key + 5)){
+			$time_format = strtolower(substr($parts[0], -1));
+			switch ($time_format) {
+			case 's':
+				$soa['minimum'] = $app->functions->intval(substr($parts[0], 0, -1));
+				break;
+			case 'm':
+				$soa['minimum'] = $app->functions->intval(substr($parts[0], 0, -1)) * 60;
+				break;
+			case 'h':
+				$soa['minimum'] = $app->functions->intval(substr($parts[0], 0, -1)) * 3600;
+				break;
+			case 'd':
+				$soa['minimum'] = $app->functions->intval(substr($parts[0], 0, -1)) * 86400;
+				break;
+			case 'w':
+				$soa['minimum'] = $app->functions->intval(substr($parts[0], 0, -1)) * 604800;
+				break;
+			default:
+				$soa['minimum'] = $app->functions->intval($parts[0]);
+			}
+			unset($time_format);
+		}
+		// RESOURCE RECORDS
+		if($i > ($soa_array_key + 5)){
+
+			$dns_rr[$r]['name'] = fqdn_name( $owner, $soa['name'] );
+			array_shift($parts);  // shift record owner from $parts[0]
+
+			if(preg_match('/^(\d+)([smhdw]?)$/', $parts[0], $ttl_parts)) {
+				$ttl_units = array('' => 1, 's' => 1, 'm' => 60, 'h' => 3600, 'd' => 86400, 'w' => 604800);
+				$dns_rr[$r]['ttl'] = $app->functions->intval($ttl_parts[1]) * $ttl_units[$ttl_parts[2]];
+				array_shift($parts);  // shift ttl from $parts[0]
+			} else {
+				$dns_rr[$r]['ttl'] = $ttl;
+			}
+
+			if($parts[0] == 'in'){
+				array_shift($parts);  // shift class from $parts[0]
+			} elseif (in_array( $parts[0], [ 'ch', 'hs', ] )) {
+				$warn[] = $wb['ignore_record_not_class_in'] . "  ($owner " . strtoupper($parts[0]) . ")";
+				unset($dns_rr[$r]);
+				continue;
+			}
+
+			// A 1.2.3.4
+			// MX 10 mail
+			// TXT "v=spf1 a mx ptr -all"
+			$resource_type = array_shift($parts);
+			switch ($resource_type) {
+			case 'mx':
+			case 'srv':
+			case 'naptr':
+				$dns_rr[$r]['aux'] = $app->functions->intval(array_shift($parts));
+				$dns_rr[$r]['data'] = implode(' ', $parts);
+				break;
+			case 'txt':
+				$dns_rr[$r]['aux'] = 0;
+				$dns_rr[$r]['data'] = implode(' ', $parts);
+				$dns_rr[$r]['data'] = preg_replace( [ '/^\"/', '/\"$/' ], '', $dns_rr[$r]['data']);
+				break;
+			default:
+				$dns_rr[$r]['aux'] = 0;
+				$dns_rr[$r]['data'] = implode(' ', $parts);
+			}
+
+			$dns_rr[$r]['type'] = strtoupper($resource_type);
+
+			if($dns_rr[$r]['type'] == 'NS' && fqdn_name( $dns_rr[$r]['name'], $soa['name'] ) == $soa['name']){
+				if ($ignore_ns_records) {
+					unset($dns_rr[$r]);
+					continue;
+				} else {
+					$ns_record_included = TRUE;
+				}
+			}
+
+			$dns_rr[$r]['ttl'] = $app->functions->intval($dns_rr[$r]['ttl']);
+			$dns_rr[$r]['aux'] = $app->functions->intval($dns_rr[$r]['aux']);
+
+			// this really breaks NAPTR .. conceivably TXT, too.
+			// just make sure data is encoded when saved and escaped when displayed/used
+			if(!in_array($dns_rr[$r]['type'],array('NAPTR','TXT',))) {
+				$dns_rr[$r]['data'] = strip_tags($dns_rr[$r]['data']);
+			}
+
+			// regex based on https://stackoverflow.com/questions/3026957/how-to-validate-a-domain-name-using-regex-php
+			// probably should find something better that covers valid syntax, moreso than just valid hostnames
+			if(!preg_match('/^(|@|\*|(?!\-)(?:(\*|(?:[a-zA-Z\d_][a-zA-Z\d\-_]{0,61})?[a-zA-Z\d_])\.){1,126}(?!\d+)[a-zA-Z\d_]{1,63}\.?)$/',$dns_rr[$r]['name'])) {
+				$error[] = $wb['ignore_record_invalid_owner'] . " (" . htmlspecialchars($dns_rr[$r]['name']) . ")";
+				unset( $dns_rr[$r] );
+				continue;
+			}
+
+			if(!in_array($dns_rr[$r]['type'],array('A','AAAA','ALIAS','CNAME','DS','HINFO','LOC','MX','NAPTR','NS','PTR','RP','SRV','TXT','TLSA'))) {
+				$error[] = $wb['ignore_record_unknown_type'] . " (" . htmlspecialchars($dns_rr[$r]['type']) . ")";
+				unset( $dns_rr[$r] );
+				continue;
+			}
+			
+			$r++;
+		}
+		$i++;
+	}
+
+	if ( $ignore_ns_records || !$ns_record_included ) {
+		foreach ($servers as $server){
+			$dns_rr[$r]['name'] = $soa['name'];
+			$dns_rr[$r]['type'] = 'NS';
+			$dns_rr[$r]['data'] = $server['server_name'];
+			$dns_rr[$r]['aux'] = 0;
+			$dns_rr[$r]['ttl'] = $soa['ttl'];
+			$r++;
+		}
+	}
+	//print('<pre>');
+	//print_r($dns_rr);
+	//print('</pre>');
+
+	if (!$found_soa) {
+		$valid_zone_file = false;
+		$error[] = $wb['zone_file_missing_soa'];
+	}
+	if (intval($soa['serial']) == 0
+		|| (intval($soa['refresh']) == 0 && intval($soa['retry']) == 0 && intval($soa['expire']) == 0 && intval($soa['minimum']) == 0 )
+	) {
+		$valid_zone_file = false;
+		$error[] = $wb['zone_file_soa_parser'];
+	}
+
+  $tmp_soa_name = trim($soa['name'], ".");
+  $tmp_domain_id = $app->db->queryOneRecord('SELECT domain_id FROM domain where domain = ?', $tmp_soa_name);
+
+	if ($settings['use_domain_module'] == 'y' && ! $app->tools_sites->checkDomainModuleDomain($tmp_domain_id['domain_id']) ) {
+		$valid_zone_file = false;
+		$error[] = $wb['zone_not_allowed'];
+	}
+
+	// Validate SOA origin domain
+	if(isset($soa['name']) && !empty($soa['name'])) {
+		$sanitized_origin = strip_tags($soa['name']);
+		// Validate using ISPConfig's DNS origin regex
+		if(!preg_match('/^(?=.{1,254}$)(?:_[a-zA-Z0-9-]{1,62}|[a-zA-Z0-9-]{1,63})(?:\/[a-zA-Z0-9-]{1,63})?(?:\.(?:_[a-zA-Z0-9-]{1,62}|[a-zA-Z0-9-]{1,63}))*\.[a-zA-Z0-9-]{2,63}\.?$/D', $sanitized_origin)) {
+			$valid_zone_file = false;
+			$error[] = 'Invalid origin domain in zone file. Origin contains invalid characters.';
+		} else {
+			// Use sanitized version
+			$soa['name'] = $sanitized_origin;
+		}
+	}
+
+	// Validate SOA mbox (email)
+	if(isset($soa['mbox']) && !empty($soa['mbox'])) {
+		$sanitized_mbox = strip_tags($soa['mbox']);
+		// Validate using ISPConfig's DNS mbox regex
+		if(!preg_match('/^([a-zA-Z0-9\.\-\_\+]|\\\\\.){0,255}\.$/', $sanitized_mbox)) {
+			$valid_zone_file = false;
+			$error[] = 'Invalid mbox (email) in zone file. Mbox contains invalid characters.';
+		} else {
+			// Use sanitized version
+			$soa['mbox'] = $sanitized_mbox;
+		}
+	}
+
+	// Insert the soa record
+	$sys_userid = $_SESSION['s']['user']['userid'];
+	$xfer = '';
+	$serial = $app->functions->intval($soa['serial']+1);
+	//print_r($soa);
+	//die();
+	$records = $app->db->queryAllRecords("SELECT id FROM dns_soa WHERE origin = ?", $soa['name']);
+	if (count($records) > 0) {
+		$error[] = $wb['zone_already_exists'];
+	} elseif ($app->validate_dns->zone_of_other_owner($soa['name'])) {
+		$error[] = $wb['zone_not_allowed'];
+	} elseif ($_SESSION["s"]["user"]["typ"] != 'admin' && !in_array($server_id, $client_dns['dns_servers_ids'])) {
+		$error[] = $wb['error_not_allowed_server_id'];
+	} elseif ($valid_zone_file) {
+		$insert_data = array(
+			"sys_userid" => $sys_userid,
+			"sys_groupid" => $sys_groupid,
+			"sys_perm_user" => 'riud',
+			"sys_perm_group" => 'riud',
+			"sys_perm_other" => '',
+			"server_id" => $server_id,
+			"origin" => $soa['name'],
+			"ns" => $soa['ns'],
+			"mbox" => $soa['mbox'],
+			"serial" => $serial,
+			"refresh" => $soa['refresh'],
+			"retry" => $soa['retry'],
+			"expire" => $soa['expire'],
+			"minimum" => $soa['minimum'],
+			"ttl" => $soa['ttl'],
+			"active" => 'N', // Activated later when all DNS records are added.
+			"xfer" => $xfer
+		);
+		$dns_soa_id = $app->db->datalogInsert('dns_soa', $insert_data, 'id');
+
+		// Insert the dns_rr records
+		if(is_array($dns_rr) && $dns_soa_id > 0)
+		{
+			foreach($dns_rr as $rr)
+			{
+				// ensure record name is within $soa['name'] zone
+				if(fqdn_name( $rr['name'], $soa['name'] ) != $soa['name']
+				   && (strpos( fqdn_name( $rr['name'], $soa['name'] ), ".".$soa['name'] ) === FALSE ) ){
+					$warn[] = $wb['ignore_record_outside_zone'] . " (" . htmlspecialchars($rr['name'] . ' ' . $rr['type']) . ")";
+					continue;
+				}
+				$insert_data = array(
+					"sys_userid" => $sys_userid,
+					"sys_groupid" => $sys_groupid,
+					"sys_perm_user" => 'riud',
+					"sys_perm_group" => 'riud',
+					"sys_perm_other" => '',
+					"server_id" => $server_id,
+					"zone" => $dns_soa_id,
+					"name" => origin_name( $rr['name'], $soa['name'] ),
+					"type" => $rr['type'],
+					"data" => $rr['data'],
+					"aux" => $rr['aux'],
+					"ttl" => $rr['ttl'],
+					"active" => 'Y'
+				);
+				$dns_rr_id = $app->db->datalogInsert('dns_rr', $insert_data, 'id');
+			}
+
+			// Activate the DNS zone.
+			$app->db->datalogUpdate('dns_soa', array('active' => 'Y'), 'id', $dns_soa_id);
+
+			$msg[] = $wb['zone_file_successfully_imported_txt'];
+		} elseif (is_array($dns_rr)) {
+			$error[] = $wb['zone_file_import_fail'];
+		} else {
+			$msg[] = $wb['zone_file_successfully_imported_txt'];
+		}
+	} else {
+		$error[] = $wb['error_no_valid_zone_file_txt'];
+	}
+	//header('Location: /dns/dns_soa_edit.php?id='.$dns_soa_id);
+} else {
+	if(isset($_FILES['file']['name'])) {
+		$error[] = $wb['no_file_uploaded_error'];
+	}
+}
+
+$_error='';
+if (count($error) > 0) {
+	// this markup should really be moved to ispconfig.js
+	$_error = '<div class="alert alert-danger clear">' . implode( '<br />', $error) . '</div>';
+}
+if (count($warn) > 0) {
+	// and add a 'warn' variable to templates and ispconfig.js
+	$_error = '<div class="alert alert-warning clear">' . implode( '<br />', $warn) . '</div>';
+}
+$app->tpl->setVar('error', $_error);
+
+$_msg='';
+if (count($msg) > 0) {
+	$_msg = '<div class="alert alert-success clear">' . implode( '<br />', $msg) . '</div>';
+}
+$app->tpl->setVar('msg', $_msg);
+
+$csrf_token = $app->auth->csrf_token_get('dns_import');
+$app->tpl->setVar('_csrf_id', $csrf_token['csrf_id']);
+$app->tpl->setVar('_csrf_key', $csrf_token['csrf_key']);
+
+$app->tpl_defaults();
+$app->tpl->pparse();
+
+
+?>

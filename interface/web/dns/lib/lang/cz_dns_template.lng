@@ -1,0 +1,9 @@
+<?php
+$wb['name_txt'] = 'Název';
+$wb['fields_txt'] = 'Pole';
+$wb['template_txt'] = 'Šablona';
+$wb['visible_txt'] = 'Viditelný';
+$wb['placeholder_txt'] = 'Placeholder';
+$wb['template_error_lines'] = 'The template contains invalid lines (unknown section, unknown setting or record with less than 5 columns): %s';
+$wb['name_error_empty'] = 'Název je prázdný.';
+$wb['dkim_domain_error'] = 'The field DKIM requires the field Domain.';

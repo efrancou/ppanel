@@ -1,0 +1,11 @@
+<?php
+$wb['name_txt'] = 'Nome';
+$wb['fields_txt'] = 'Campos';
+$wb['template_txt'] = 'Gabarito';
+$wb['visible_txt'] = 'Visível';
+$wb['placeholder_txt'] = 'Área Reservada';
+$wb['DNS Wizard template'] = 'Gabarito do Assistente DNS';
+$wb['DNS Template'] = 'Gabarito DNS';
+$wb['template_error_lines'] = 'The template contains invalid lines (unknown section, unknown setting or record with less than 5 columns): %s';
+$wb['name_error_empty'] = 'O nome está vazio.';
+$wb['dkim_domain_error'] = 'The field DKIM requires the field Domain.';

@@ -1,0 +1,14 @@
+try_fallback = false;
+use_esld = false;
+<tmpl_if name='rspamd_dkim_sign_local' op='!=' value='y'>
+# mail sent on this server without SMTP authentication is not signed
+sign_local = false;
+</tmpl_if>
+<tmpl_if name='reject_sender_login_mismatch' op='==' value='y'>
+# Postfix checks the envelope sender against the SMTP login (also for aliases with "send as"),
+# mail with an empty envelope sender is not signed
+allow_username_mismatch = true;
+allow_envfrom_empty = false;
+</tmpl_if>
+path_map = "/etc/rspamd/local.d/dkim_domains.map";
+selector_map = "/etc/rspamd/local.d/dkim_selectors.map";

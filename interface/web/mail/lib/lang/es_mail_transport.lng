@@ -1,0 +1,14 @@
+<?php
+$wb['active_txt'] = 'Habilitado';
+$wb['destination_txt'] = 'Destino';
+$wb['domain_txt'] = 'Dominio';
+$wb['limit_mailrouting_txt'] = 'Ha alcanzado el número máx. de enrutadores permitidos para su cuenta.';
+$wb['mx_txt'] = 'No buscar registros MX';
+$wb['server_id_txt'] = 'Servidor';
+$wb['sort_order_txt'] = 'Ordenar por';
+$wb['transport_txt'] = 'Transporte';
+$wb['type_txt'] = 'Tipo';
+$wb['domain_error_unique'] = 'A mail transport for this Domain already exists on this server.';
+$wb['domain_error_owner'] = 'The domain must be one of your domains or a subdomain of it.';
+$wb['transport_error_format'] = 'The destination is not valid for this type: a host name or IP address, optionally in brackets and with :port, a one-line text for the type error, nothing for the type null.';
+$wb['transport_error_custom'] = 'Only the administrator can use the type custom.';

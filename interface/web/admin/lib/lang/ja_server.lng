@@ -1,0 +1,18 @@
+<?php
+$wb['config_txt'] = '設定';
+$wb['server_name_txt'] = 'サーバー名';
+$wb['mail_server_txt'] = 'メールサーバー';
+$wb['web_server_txt'] = 'ウェブサーバー';
+$wb['dns_server_txt'] = 'DNSサーバー';
+$wb['file_server_txt'] = 'ファイルサーバー';
+$wb['db_server_txt'] = 'DBサーバー';
+$wb['vserver_server_txt'] = 'VServerサーバー';
+$wb['active_txt'] = '有効';
+$wb['mirror_server_id_txt'] = 'Is mirror of Server';
+$wb['- None -'] = '- None -';
+$wb['proxy_server_txt'] = 'Proxy-Server';
+$wb['firewall_server_txt'] = 'Firewall-Server';
+$wb['xmpp_server_txt'] = 'XMPP Server';
+$wb['server_name_error_regex'] = '無効なサーバー名です。文字、数字、スペース、ハイフン、ピリオド、アンダースコア、括弧のみ使用できます。';
+$wb['server_in_use_error'] = 'The server can not be deleted as long as websites, databases, mail domains, mailboxes, DNS zones, secondary DNS zones, XMPP domains or mirrors use it.';
+?>

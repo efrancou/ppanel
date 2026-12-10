@@ -1,0 +1,10 @@
+<?php
+$wb['name_txt'] = 'Name';
+$wb['fields_txt'] = 'Felder';
+$wb['template_txt'] = 'Vorlage';
+$wb['visible_txt'] = 'Sichtbar';
+$wb['placeholder_txt'] = 'Platzhalter';
+$wb['template_error_lines'] = 'Die Vorlage enthält ungültige Zeilen (unbekannter Abschnitt, unbekannte Einstellung oder Eintrag mit weniger als 5 Spalten): %s';
+$wb['name_error_empty'] = 'Der Name ist leer.';
+$wb['dkim_domain_error'] = 'Das Feld DKIM erfordert das Feld Domain.';
+?>

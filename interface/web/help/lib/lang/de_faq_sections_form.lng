@@ -1,0 +1,4 @@
+<?php
+$wb['faq_section_name_txt'] = 'Kategorie Name';
+$wb['faq_section_name_is_empty'] = 'Der Kategoriename darf nicht leer sein.';
+?>

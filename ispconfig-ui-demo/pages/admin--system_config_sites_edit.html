@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Configuración del sistema · Sitios · ISPConfig · Demo HTML</title><link rel="icon" href="../assets/theme/favicon/favicon.ico"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/fonts.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/ispconfig.css"><link rel="stylesheet" href="../assets/theme/stylesheets/themes/default/theme.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/font-awesome-4.7.0/css/font-awesome.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../assets/demo.css"></head>
+<body class="" data-page="admin--system_config_sites_edit" data-module="admin" data-prefix="../">
+<a class="demo-skip" href="#pageContent">Ir al contenido</a>
+<div class="demo-banner"><div><strong>DEMO HTML</strong> · Datos ficticios · Las acciones se simulan en esta pestaña</div><a href="../catalogo.html">Catálogo completo</a></div>
+<div id="container"><div id="main-wrapper"><div id="inner-wrapper">
+<div class="clear demo-header"><a href="../index.html" id="logo" aria-label="ISPConfig · Inicio"><img src="../assets/theme/images/logo.png" srcset="../assets/theme/images/logo@2x.png 2x" width="200" height="65" alt="ISPConfig"></a>
+<div id="headerbar"><div class="demo-roles"><a href="../pages/login--index.html">Acceso</a><a href="../pages/mailuser--index.html">Usuario de correo</a><span class="demo-user">admin</span></div>
+<label class="sr-only" for="demo-search">Buscar pantallas y herramientas</label><input id="demo-search" type="search" class="form-control" placeholder="Buscar herramientas o pantallas…" autocomplete="off"><div id="demo-search-results" hidden></div></div></div>
+<div id="topnav-container"><nav id="main-navigation" class="btn-group btn-group-justified" aria-label="Módulos de ISPConfig"><a href="../pages/dashboard--dashboard.html" class="btn btn-default"><div class="icon icon-dashboard" aria-hidden="true"></div><div class="title">Inicio</div></a><a href="../pages/client--clients_list.html" class="btn btn-default"><div class="icon icon-client" aria-hidden="true"></div><div class="title">Clientes</div></a><a href="../pages/sites--web_vhost_domain_list.html" class="btn btn-default"><div class="icon icon-sites" aria-hidden="true"></div><div class="title">Sitios</div></a><a href="../pages/mail--mail_domain_list.html" class="btn btn-default"><div class="icon icon-mail" aria-hidden="true"></div><div class="title">Correo</div></a><a href="../pages/dns--dns_soa_list.html" class="btn btn-default"><div class="icon icon-dns" aria-hidden="true"></div><div class="title">DNS</div></a><a href="../pages/vm--openvz_vm_list.html" class="btn btn-default"><div class="icon icon-vm" aria-hidden="true"></div><div class="title">Virtualización</div></a><a href="../pages/monitor--show_sys_state--state-system.html" class="btn btn-default"><div class="icon icon-monitor" aria-hidden="true"></div><div class="title">Monitor</div></a><a href="../pages/admin--server_list.html" class="btn btn-default active"><div class="icon icon-admin" aria-hidden="true"></div><div class="title">Sistema</div></a><a href="../pages/tools--user_settings.html" class="btn btn-default"><div class="icon icon-tools" aria-hidden="true"></div><div class="title">Herramientas</div></a><a href="../pages/help--help_faq_sections_list.html" class="btn btn-default"><div class="icon icon-help" aria-hidden="true"></div><div class="title">Ayuda</div></a></nav></div>
+<button class="btn btn-default demo-sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú de Sistema</button>
+<div class="demo-layout"><aside id="sidebar" aria-label="Herramientas de Sistema"><header>Administrador de usuarios</header><ul><li><a href="../pages/admin--users_list.html">Usuarios del sistema</a></li><li><a href="../pages/admin--remote_user_list.html">Usuarios remotos</a></li></ul><header>Sistema</header><ul><li><a href="../pages/admin--server_list.html">Servicios del servidor</a></li><li><a href="../pages/admin--server_config_list.html">Configuración del servidor</a></li><li><a href="../pages/admin--server_ip_list.html">Direcciones IP del servidor</a></li><li><a href="../pages/admin--server_ip_map_list.html">Server IPv4 mapping</a></li><li><a href="../pages/admin--server_php_list.html">Versiones adicionales de PHP</a></li><li><a href="../pages/admin--directive_snippets_list.html">Fragmentos de código</a></li><li><a href="../pages/admin--firewall_list.html">Corta fuego</a></li></ul><header>Interfaz</header><ul><li><a href="../pages/admin--system_config_sites_edit.html" class="demo-active" aria-current="page">Configuración principal</a></li></ul><header>Instalador de extensiones</header><ul><li><a href="../pages/admin--extension_repo_list.html">Extensiones disponibles</a></li><li><a href="../pages/admin--extension_install_list.html">Extensiones instaladas</a></li></ul><header>Acciones remotas</header><ul><li><a href="../pages/admin--remote_action_osupdate.html">Actualizar el S.O.</a></li><li><a href="../pages/admin--remote_action_ispcupdate.html">Actualizar ISPConfig</a></li></ul><header>Todas las pantallas</header><ul><li><a href="../catalogo.html#admin">Ver las 53 vistas de Sistema</a></li></ul></aside>
+<main id="content"><div class="demo-breadcrumb"><a href="../catalogo.html">Pantallas</a> / <a href="../catalogo.html#admin">Sistema</a> / Configuración del sistema · Sitios</div>
+<form id="pageForm" name="pageForm" class="form-horizontal" action="#" autocomplete="off"><div id="pageContent"><div class="page-header"><h1>Configuración del sistema · Sitios</h1></div><div class="content-tab-wrapper"><ul class="nav nav-tabs" aria-label="Pestañas de la herramienta"><li class="active"><a href="admin--system_config_sites_edit.html">Sitios</a></li><li><a href="admin--system_config_mail_edit.html">Correo</a></li><li><a href="admin--system_config_dns_edit.html">DNS</a></li><li><a href="admin--system_config_domains_edit.html">Dominios</a></li><li><a href="admin--system_config_misc_edit.html">Otros</a></li><li><a href="admin--system_config_dns_ca.html">DNS CAs</a></li></ul><div id="tabbox_content" class="tab-content"><div class="tab-pane active">            <div class="form-group">
+                <label for="dbname_prefix" class="col-sm-3 control-label">Prefijo del nombre de la base de datos</label>
+                <div class="col-sm-9"><input type="text" name="dbname_prefix" id="dbname_prefix" value="" class="form-control" aria-label="Prefijo del nombre de la base de datos" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+            <div class="form-group">
+                <label for="dbuser_prefix" class="col-sm-3 control-label">Prefijo del usuario de la base de datos</label>
+                <div class="col-sm-9"><input type="text" name="dbuser_prefix" id="dbuser_prefix" value="" class="form-control" aria-label="Prefijo del usuario de la base de datos" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+            <div class="form-group">
+                <label for="ftpuser_prefix" class="col-sm-3 control-label">Prefijo del usuario de FTP</label>
+                <div class="col-sm-9"><input type="text" name="ftpuser_prefix" id="ftpuser_prefix" value="" class="form-control" aria-label="Prefijo del usuario de FTP" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+            <div class="form-group">
+                <label for="shelluser_prefix" class="col-sm-3 control-label">Prefijo del usuario del Shell</label>
+                <div class="col-sm-9"><input type="text" name="shelluser_prefix" id="shelluser_prefix" value="" class="form-control" aria-label="Prefijo del usuario del Shell" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+            <div class="form-group">
+                <label for="webdavuser_prefix" class="col-sm-3 control-label">Prefijo del usuario de Webdav</label>
+                <div class="col-sm-9"><input type="text" name="webdavuser_prefix" id="webdavuser_prefix" value="" class="form-control" aria-label="Prefijo del usuario de Webdav" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Vínculo a phpMyAdmin en la lista de bases de datos</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="dblist_phpmyadmin_link" name="dblist_phpmyadmin_link" value="y" aria-label="Vínculo a phpMyAdmin en la lista de bases de datos">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="phpmyadmin_url" class="col-sm-3 control-label">Enlace a phpMyAdmin</label>
+                <div class="col-sm-6"><input type="text" name="phpmyadmin_url" id="phpmyadmin_url" value="" class="form-control" aria-label="Enlace a phpMyAdmin" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]">&nbsp;Marcador de posición:<a href="#" class="addPlaceholder" data-demo-action="simulate">[SERVERNAME]</a>, <a href="#" class="addPlaceholder" data-demo-action="simulate">[DATABASENAME]</a></div>
+            </div>
+            <div class="form-group">
+                <label for="phppgadmin_url" class="col-sm-3 control-label">phpPgAdmin URL</label>
+                <div class="col-sm-6"><input type="text" name="phppgadmin_url" id="phppgadmin_url" value="" class="form-control" aria-label="phpPgAdmin URL" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]">&nbsp;Placeholder:<a href="#" class="addPlaceholder" data-demo-action="simulate">[SERVERNAME]</a>, <a href="#" class="addPlaceholder" data-demo-action="simulate">[DATABASENAME]</a></div>
+            </div>
+            <div class="form-group">
+                <label for="webftp_url" class="col-sm-3 control-label">Enlace al cliente FTP por web</label>
+                <div class="col-sm-9"><input type="text" name="webftp_url" id="webftp_url" value="" class="form-control" aria-label="Enlace al cliente FTP por web" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div></div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Client protection</label>
+                    <div class="col-sm-9">
+                        <input type="checkbox" id="client_protection" name="client_protection" value="y" checked aria-label="Client protection">
+                    </div>
+                </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Crear sub-dominio como sitio web</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="vhost_subdomains" name="vhost_subdomains" value="y" aria-label="Crear sub-dominio como sitio web">&nbsp;¡No se puede desactivar esta opción mientras existan sub-dominios con host virtuales en el sistema!
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Crear alias de dominios como sitios web</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="vhost_aliasdomains" name="vhost_aliasdomains" value="y" aria-label="Crear alias de dominios como sitios web">&nbsp;No puede deshabilitar esto mientras existan host virtuales de alias de dominios en el sistema
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Desactivar la comprobación de la palabra \&quot;web\&quot; en los nombres de clientes.</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="client_username_web_check_disabled" name="client_username_web_check_disabled" value="y" aria-label="Desactivar la comprobación de la palabra \&quot;web\&quot; en los nombres de clientes.">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Incluir archivos de copia de seguridad en la cuota web.</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="backups_include_into_web_quota" name="backups_include_into_web_quota" value="y" aria-label="Incluir archivos de copia de seguridad en la cuota web.">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">El revendedor puede utilizar la pestaña opciones para los sitios webs</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="reseller_can_use_options" name="reseller_can_use_options" value="y" aria-label="El revendedor puede utilizar la pestaña opciones para los sitios webs">&nbsp;Only for trusted resellers: the options tab and its web server directives can reach the files and PHP of all websites on the same server.
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Show APS menu</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="show_aps_menu" name="show_aps_menu" value="y" aria-label="Show APS menu">&nbsp;APS will be removed from the panel in the near future.&nbsp;<a href="#" data-demo-action="external">Click here for more information.</a>
+                </div>
+            </div>
+			<div class="form-group">
+                    <label class="col-sm-3 control-label">PHP Handler (Apache only)</label>
+                    <div class="col-sm-9">
+                        <label class="checkbox-inline"><input type="checkbox" name="web_php_options" value="no" checked> Disabled</label> <label class="checkbox-inline"><input type="checkbox" name="web_php_options" value="fast-cgi"> Fast CGI</label> <label class="checkbox-inline"><input type="checkbox" name="web_php_options" value="cgi"> CGI</label> <label class="checkbox-inline"><input type="checkbox" name="web_php_options" value="mod"> Mod PHP</label> <label class="checkbox-inline"><input type="checkbox" name="web_php_options" value="suphp"> SuPHP</label> <label class="checkbox-inline"><input type="checkbox" name="web_php_options" value="php-fpm"> PHP FPM</label> <label class="checkbox-inline"><input type="checkbox" name="web_php_options" value="hhvm"> HHVM</label>
+                    </div>
+                </div>
+            <div class="form-group">
+                <label for="default_webserver" class="col-sm-3 control-label">Servidor web por defecto</label>
+                <div class="col-sm-9"><select name="default_webserver" id="default_webserver" class="form-control" aria-label="Servidor web por defecto"><option value="1" selected>panel01.demo.test</option><option value="2">mail01.demo.test</option><option value="3">dns01.demo.test</option></select></div>
+            </div>
+            <div class="form-group">
+                <label for="default_dbserver" class="col-sm-3 control-label">Servidor de bases de datos por defecto</label>
+                <div class="col-sm-9"><select name="default_dbserver" id="default_dbserver" class="form-control" aria-label="Servidor de bases de datos por defecto"><option value="1" selected>panel01.demo.test</option><option value="2">mail01.demo.test</option><option value="3">dns01.demo.test</option></select></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Disable DB Remote sections for Clients</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="disable_client_remote_dbserver" name="disable_client_remote_dbserver" value="y" aria-label="Disable DB Remote sections for Clients">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="default_remote_dbserver" class="col-sm-3 control-label">Default DB Remote servers</label>
+                <div class="col-sm-9"><input type="text" name="default_remote_dbserver" id="default_remote_dbserver" value="" class="form-control" aria-label="Default DB Remote servers" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div>
+	    </div>
+        <div class="form-group">
+            <label for="ssh_authentication" class="col-sm-3 control-label">Allowed SSH authentication</label>
+            <div class="col-sm-9"><select name="ssh_authentication" id="ssh_authentication" class="form-control" aria-label="Allowed SSH authentication"><option value="" selected>Password &amp; Key</option><option value="password">Password</option><option value="key">Key</option></select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Enable automatic creation of CAA record on issuing LE</label>
+            <div class="col-sm-9">
+                <input type="checkbox" id="le_caa_autocreate_options" name="le_caa_autocreate_options" value="y" checked aria-label="Enable automatic creation of CAA record on issuing LE">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">PostgreSQL Database</label>
+            <div class="col-sm-9">
+                <input type="checkbox" id="postgresql_database" name="postgresql_database" value="y" aria-label="PostgreSQL Database">
+            </div>
+        </div>
+
+        <input type="hidden" name="id" value="1">
+
+        <div class="clear"><div class="right">
+            <button class="btn btn-default formbutton-success" type="button" value="Guardar" data-demo-action="save">Guardar</button>
+            <button class="btn btn-default formbutton-default" type="button" value="Cancelar" data-demo-link="admin--users_list.html">Cancelar</button>
+        </div></div>
+</div></div></div></div></form>
+<details class="demo-source"><summary>Acerca de esta vista</summary><p>Vista estática de la copia local de ISPConfig 3.3dev. Los campos y recursos visuales provienen de sus plantillas. Los datos y estados son ficticios; los botones de operación se simulan en memoria.</p><p>Origen: <code>interface/web/admin/templates/system_config_sites_edit.htm</code></p></details>
+</main></div><footer id="footer">powered by ISPConfig · Vista HTML sin conexión · <a href="../LEEME.html">Instrucciones y alcance</a> · <button type="button" id="demo-reset">Restablecer esta vista</button></footer>
+</div></div></div><div id="demo-toast" role="status" aria-live="polite" hidden></div>
+<dialog id="demo-dialog" aria-labelledby="demo-dialog-title"><h2 id="demo-dialog-title">Eliminar registro ficticio</h2><p>El registro se ocultará de esta vista hasta recargar la página.</p><div><button type="button" class="btn btn-default" data-dialog="cancel">Cancelar</button> <button type="button" class="btn btn-danger" data-dialog="confirm">Eliminar de la demo</button></div></dialog>
+<script src="../assets/catalog.js"></script><script src="../assets/demo.js"></script></body></html>

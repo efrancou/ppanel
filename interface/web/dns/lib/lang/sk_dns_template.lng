@@ -1,0 +1,10 @@
+<?php
+$wb['name_txt'] = 'Meno';
+$wb['fields_txt'] = 'Polia';
+$wb['template_txt'] = 'Šablóna';
+$wb['visible_txt'] = 'Viditeľné';
+$wb['placeholder_txt'] = 'Placeholder';
+$wb['template_error_lines'] = 'The template contains invalid lines (unknown section, unknown setting or record with less than 5 columns): %s';
+$wb['name_error_empty'] = 'Meno je prázdny.';
+$wb['dkim_domain_error'] = 'The field DKIM requires the field Domain.';
+?>

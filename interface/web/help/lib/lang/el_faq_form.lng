@@ -1,0 +1,9 @@
+<?php
+$wb['faq_faq_txt'] = 'Συχνές Ερωτήσεις';
+$wb['faq_question_txt'] = 'Ερώτηση';
+$wb['faq_answer_txt'] = 'Απάντηση';
+$wb['faq_section_txt'] = 'Ενότητα';
+$wb['recipient_id_is_not_integer'] = 'Invalid section.';
+$wb['subject_is_empty'] = 'The question can not be empty.';
+$wb['message_is_empty'] = 'The answer can not be empty.';
+?>

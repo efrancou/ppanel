@@ -1,0 +1,6 @@
+<?php
+$wb['description_txt'] = 'Omschrijving';
+$wb['name_txt'] = 'Groep';
+$wb['name_err'] = 'Groepsnaam moet uit minimaal 1, en maximaal 30 karakters bestaan.';
+$wb['name_error_regex'] = 'Invalid group name: use 1 to 64 letters, digits, spaces, _, - and .';
+?>

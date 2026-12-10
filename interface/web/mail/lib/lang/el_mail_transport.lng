@@ -1,0 +1,14 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['domain_txt'] = 'Domain';
+$wb['destination_txt'] = 'Προορισμός';
+$wb['type_txt'] = 'Τύπος';
+$wb['mx_txt'] = 'Να μην γίνει lookup στον MX';
+$wb['sort_order_txt'] = 'Ταξινόμηση κατά';
+$wb['active_txt'] = 'Ενεργό';
+$wb['limit_mailrouting_txt'] = 'Το μέγιστο πλήθος των δρομολογήσεων email για τον λογαριασμό σας, εξαντλήθηκε.';
+$wb['transport_txt'] = 'Transport';
+$wb['domain_error_unique'] = 'A mail transport for this Domain already exists on this server.';
+$wb['domain_error_owner'] = 'The domain must be one of your domains or a subdomain of it.';
+$wb['transport_error_format'] = 'The destination is not valid for this type: a host name or IP address, optionally in brackets and with :port, a one-line text for the type error, nothing for the type null.';
+$wb['transport_error_custom'] = 'Only the administrator can use the type custom.';

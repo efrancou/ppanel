@@ -1,0 +1,15 @@
+<?php
+$wb['server_id_txt'] = 'Сървър';
+$wb['wb_txt'] = 'wb';
+$wb['rid_txt'] = 'Потребител';
+$wb['email_txt'] = 'Имейл';
+$wb['priority_txt'] = 'Приоритет';
+$wb['active_txt'] = 'Активен';
+$wb['limit_spamfilter_wblist_txt'] = 'Максималният брой на записите за White- или Blacklist в твоят профил е достигнат.';
+$wb['10 - highest'] = '10 - highest';
+$wb['5 - medium'] = '5 - medium';
+$wb['1 - lowest'] = '1 - lowest';
+$wb['no_spamfilter_user_perm'] = 'You have no permission for this spamfilter user.';
+$wb['email_error_invalid'] = 'Invalid email address.';
+$wb['email_error_notempty'] = 'The email address must not be empty.';
+?>

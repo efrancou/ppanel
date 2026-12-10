@@ -1,0 +1,18 @@
+<?php
+$wb['config_txt'] = 'Configuração';
+$wb['server_name_txt'] = 'Nome do servidor';
+$wb['mail_server_txt'] = 'Servidor de Emails';
+$wb['web_server_txt'] = 'Servidor Web';
+$wb['dns_server_txt'] = 'Servidor DNS';
+$wb['file_server_txt'] = 'Servidor FTP';
+$wb['db_server_txt'] = 'Servidor do Banco de Dados';
+$wb['vserver_server_txt'] = 'Servidor de Virtualização';
+$wb['proxy_server_txt'] = 'Servidor Proxy';
+$wb['firewall_server_txt'] = 'Servidor Firewall';
+$wb['active_txt'] = 'Ativo';
+$wb['mirror_server_id_txt'] = 'É um espelho de servidor';
+$wb['- None -'] = '-Nenhum-';
+$wb['xmpp_server_txt'] = 'Servidor XMPP';
+$wb['server_name_error_regex'] = 'Nome de servidor inválido. Apenas letras, números, espaços, hífens, pontos, sublinhados e parênteses são permitidos.';
+$wb['server_in_use_error'] = 'The server can not be deleted as long as websites, databases, mail domains, mailboxes, DNS zones, secondary DNS zones, XMPP domains or mirrors use it.';
+?>

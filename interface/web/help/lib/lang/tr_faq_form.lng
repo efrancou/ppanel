@@ -1,0 +1,9 @@
+<?php
+$wb['faq_faq_txt'] = 'Sık Sorulan Sorular';
+$wb['faq_question_txt'] = 'Soru';
+$wb['faq_answer_txt'] = 'Yanıt';
+$wb['faq_section_txt'] = 'Bölüm';
+$wb['recipient_id_is_not_integer'] = 'Invalid section.';
+$wb['subject_is_empty'] = 'The question can not be empty.';
+$wb['message_is_empty'] = 'The answer can not be empty.';
+?>

@@ -1,0 +1,14 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['domain_txt'] = 'Doména';
+$wb['destination_txt'] = 'Cíl';
+$wb['type_txt'] = 'Typ';
+$wb['mx_txt'] = 'Neprovádět MX lookup';
+$wb['sort_order_txt'] = 'Třídit podle';
+$wb['active_txt'] = 'Aktivní';
+$wb['limit_mailrouting_txt'] = 'Byl dosažen maximální počet e-mail směrování pro Váš účet.';
+$wb['transport_txt'] = 'Transport';
+$wb['domain_error_unique'] = 'A mail transport for this Domain already exists on this server.';
+$wb['domain_error_owner'] = 'The domain must be one of your domains or a subdomain of it.';
+$wb['transport_error_format'] = 'The destination is not valid for this type: a host name or IP address, optionally in brackets and with :port, a one-line text for the type error, nothing for the type null.';
+$wb['transport_error_custom'] = 'Only the administrator can use the type custom.';

@@ -1,0 +1,9 @@
+<?php
+$wb['no_settings_txt'] = 'Es gibt keine Einstellmöglichkeiten für das Standarddesign.';
+$wb['btn_start_txt'] = 'Speichern';
+$wb['btn_cancel_txt'] = 'Zurück';
+$wb['list_head_txt'] = 'Standarddesign Einstellungen';
+$wb['list_desc_txt'] = 'Spezielle Optionen des Standarddesigns ändern';
+$wb['language_is_empty'] = 'Sprache ist leer.';
+$wb['language_regex_mismatch'] = 'Ungültige Sprache.';
+?>

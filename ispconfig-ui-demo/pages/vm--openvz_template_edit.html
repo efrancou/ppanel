@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Plantilla OpenVZ · Plantilla · ISPConfig · Demo HTML</title><link rel="icon" href="../assets/theme/favicon/favicon.ico"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/fonts.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/ispconfig.css"><link rel="stylesheet" href="../assets/theme/stylesheets/themes/default/theme.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/font-awesome-4.7.0/css/font-awesome.min.css"><link rel="stylesheet" href="../assets/theme/stylesheets/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../assets/demo.css"></head>
+<body class="" data-page="vm--openvz_template_edit" data-module="vm" data-prefix="../">
+<a class="demo-skip" href="#pageContent">Ir al contenido</a>
+<div class="demo-banner"><div><strong>DEMO HTML</strong> · Datos ficticios · Las acciones se simulan en esta pestaña</div><a href="../catalogo.html">Catálogo completo</a></div>
+<div id="container"><div id="main-wrapper"><div id="inner-wrapper">
+<div class="clear demo-header"><a href="../index.html" id="logo" aria-label="ISPConfig · Inicio"><img src="../assets/theme/images/logo.png" srcset="../assets/theme/images/logo@2x.png 2x" width="200" height="65" alt="ISPConfig"></a>
+<div id="headerbar"><div class="demo-roles"><a href="../pages/login--index.html">Acceso</a><a href="../pages/mailuser--index.html">Usuario de correo</a><span class="demo-user">admin</span></div>
+<label class="sr-only" for="demo-search">Buscar pantallas y herramientas</label><input id="demo-search" type="search" class="form-control" placeholder="Buscar herramientas o pantallas…" autocomplete="off"><div id="demo-search-results" hidden></div></div></div>
+<div id="topnav-container"><nav id="main-navigation" class="btn-group btn-group-justified" aria-label="Módulos de ISPConfig"><a href="../pages/dashboard--dashboard.html" class="btn btn-default"><div class="icon icon-dashboard" aria-hidden="true"></div><div class="title">Inicio</div></a><a href="../pages/client--clients_list.html" class="btn btn-default"><div class="icon icon-client" aria-hidden="true"></div><div class="title">Clientes</div></a><a href="../pages/sites--web_vhost_domain_list.html" class="btn btn-default"><div class="icon icon-sites" aria-hidden="true"></div><div class="title">Sitios</div></a><a href="../pages/mail--mail_domain_list.html" class="btn btn-default"><div class="icon icon-mail" aria-hidden="true"></div><div class="title">Correo</div></a><a href="../pages/dns--dns_soa_list.html" class="btn btn-default"><div class="icon icon-dns" aria-hidden="true"></div><div class="title">DNS</div></a><a href="../pages/vm--openvz_vm_list.html" class="btn btn-default active"><div class="icon icon-vm" aria-hidden="true"></div><div class="title">Virtualización</div></a><a href="../pages/monitor--show_sys_state--state-system.html" class="btn btn-default"><div class="icon icon-monitor" aria-hidden="true"></div><div class="title">Monitor</div></a><a href="../pages/admin--server_list.html" class="btn btn-default"><div class="icon icon-admin" aria-hidden="true"></div><div class="title">Sistema</div></a><a href="../pages/tools--user_settings.html" class="btn btn-default"><div class="icon icon-tools" aria-hidden="true"></div><div class="title">Herramientas</div></a><a href="../pages/help--help_faq_sections_list.html" class="btn btn-default"><div class="icon icon-help" aria-hidden="true"></div><div class="title">Ayuda</div></a></nav></div>
+<button class="btn btn-default demo-sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú de Virtualización</button>
+<div class="demo-layout"><aside id="sidebar" aria-label="Herramientas de Virtualización"><header>OpenVZ</header><ul><li><a href="../pages/vm--openvz_vm_list.html">Servidores Virtuales</a></li><li><a href="../pages/vm--openvz_ostemplate_list.html">Plantillas de SO</a></li><li><a href="../pages/vm--openvz_template_list.html">Plantillas de VM</a></li><li><a href="../pages/vm--openvz_ip_list.html">Direcciones IP</a></li></ul><header>Todas las pantallas</header><ul><li><a href="../catalogo.html#vm">Ver las 12 vistas de Virtualización</a></li></ul></aside>
+<main id="content"><div class="demo-breadcrumb"><a href="../catalogo.html">Pantallas</a> / <a href="../catalogo.html#vm">Virtualización</a> / Plantilla OpenVZ · Plantilla</div>
+<form id="pageForm" name="pageForm" class="form-horizontal" action="#" autocomplete="off"><div id="pageContent"><div class="page-header">
+	<h1>Plantilla OpenVZ · Plantilla</h1>
+</div><div class="content-tab-wrapper"><ul class="nav nav-tabs" aria-label="Pestañas de la herramienta"><li class="active"><a href="vm--openvz_template_edit.html">Plantilla</a></li><li><a href="vm--openvz_template_advanced_edit.html">Avanzado</a></li></ul><div id="tabbox_content" class="tab-content"><div class="tab-pane active">
+<p></p>
+
+
+        <legend>Template</legend>
+            <div class="form-group">
+                <label for="template_name" class="col-sm-3 control-label">Nombre de la plantilla</label>
+                <div class="col-sm-9"><input type="text" name="template_name" id="template_name" value="Hosting profesional" class="form-control" aria-label="Nombre de la plantilla" data-demo-record-values="[&quot;Hosting profesional&quot;, &quot;Hosting profesional&quot;, &quot;Hosting profesional&quot;]"></div></div>
+            <div class="form-group">
+                <label for="diskspace" class="col-sm-3 control-label">Espacio de disco</label>
+                <div class="col-sm-6"><input type="text" name="diskspace" id="diskspace" value="20480" class="form-control" aria-label="Espacio de disco" data-demo-record-values="[&quot;20480&quot;, &quot;20480&quot;, &quot;20480&quot;]"></div><div class="col-sm-3 input-sm"> &nbsp;GB
+            </div></div>
+            <div class="form-group">
+                <label for="ram" class="col-sm-3 control-label">RAM (garantizada)</label>
+                <div class="col-sm-6"><input type="text" name="ram" id="ram" value="" class="form-control" aria-label="RAM (garantizada)" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div><div class="col-sm-3 input-sm"> &nbsp;MB
+            </div></div>
+            <div class="form-group">
+                <label for="ram_burst" class="col-sm-3 control-label">RAM (compartida)</label>
+                <div class="col-sm-6"><input type="text" name="ram_burst" id="ram_burst" value="" class="form-control" aria-label="RAM (compartida)" data-demo-record-values="[&quot;&quot;, &quot;&quot;, &quot;&quot;]"></div><div class="col-sm-3 input-sm"> &nbsp;MB
+            </div></div>
+            <div class="form-group">
+                <label for="cpu_units" class="col-sm-3 control-label">Unidades de CPU</label>
+                <div class="col-sm-6"><input type="text" name="cpu_units" id="cpu_units" value="1000" class="form-control" aria-label="Unidades de CPU" data-demo-record-values="[&quot;1000&quot;, &quot;1000&quot;, &quot;1000&quot;]"></div><div class="col-sm-3 input-sm">&nbsp;(8 - 500000)
+            </div></div>
+            <div class="form-group">
+                <label for="cpu_num" class="col-sm-3 control-label">Número de CPU</label>
+                <div class="col-sm-6"><input type="text" name="cpu_num" id="cpu_num" value="4" class="form-control" aria-label="Número de CPU" data-demo-record-values="[&quot;4&quot;, &quot;4&quot;, &quot;4&quot;]"></div><div class="col-sm-3 input-sm">&nbsp;(1 - 64)
+            </div></div>
+            <div class="form-group">
+                <label for="cpu_limit" class="col-sm-3 control-label">Límite de CPU en %</label>
+                <div class="col-sm-6"><input type="text" name="cpu_limit" id="cpu_limit" value="400" class="form-control" aria-label="Límite de CPU en %" data-demo-record-values="[&quot;400&quot;, &quot;400&quot;, &quot;400&quot;]"></div><div class="col-sm-3 input-sm">&nbsp;(10 - 6400)
+            </div></div>
+            <div class="form-group">
+                <label for="io_priority" class="col-sm-3 control-label">Prioridad de I/O</label>
+                <div class="col-sm-6"><input type="text" name="io_priority" id="io_priority" value="4" class="form-control" aria-label="Prioridad de I/O" data-demo-record-values="[&quot;4&quot;, &quot;4&quot;, &quot;4&quot;]"></div><div class="col-sm-3 input-sm">&nbsp;(0 - 7)
+            </div></div>
+            <div class="form-group">
+                <label for="hostname" class="col-sm-3 control-label">Nombre del host</label>
+                <div class="col-sm-9"><input type="text" name="hostname" id="hostname" value="panel01.demo.test" class="form-control" aria-label="Nombre del host" data-demo-record-values="[&quot;panel01.demo.test&quot;, &quot;mail01.demo.test&quot;, &quot;dns01.demo.test&quot;]"></div></div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Crear DNS para el nombre de host</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="create_dns" name="create_dns" value="y" checked aria-label="Crear DNS para el nombre de host">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="nameserver" class="col-sm-3 control-label">Nombre de servidor(es)</label>
+                <div class="col-sm-6"><input type="text" name="nameserver" id="nameserver" value="8.8.8.8 8.8.4.4" class="form-control" aria-label="Nombre de servidor(es)" data-demo-record-values="[&quot;8.8.8.8 8.8.4.4&quot;, &quot;8.8.8.8 8.8.4.4&quot;, &quot;8.8.8.8 8.8.4.4&quot;]"></div><div class="col-sm-3 input-sm">&nbsp;(separado por espacios)
+            </div></div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Habilitado</label>
+                <div class="col-sm-9">
+                    <input type="checkbox" id="active" name="active" value="y" checked aria-label="Habilitado">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="description" class="col-sm-3 control-label">Descripción</label>
+                <div class="col-sm-9"><textarea class="form-control" name="description" id="description" rows="10" cols="30">Recurso ficticio para explorar ISPConfig</textarea></div>
+            </div>
+        
+
+        <input type="hidden" name="id" value="1">
+            
+        <div class="clear"><div class="right">
+            <button class="btn btn-default formbutton-success" type="button" value="Guardar" data-demo-action="save">Guardar</button>
+            <button class="btn btn-default formbutton-default" type="button" value="Cancelar" data-demo-link="vm--openvz_template_list.html">Cancelar</button>
+        </div></div></div></div></div></div></form>
+<details class="demo-source"><summary>Acerca de esta vista</summary><p>Vista estática de la copia local de ISPConfig 3.3dev. Los campos y recursos visuales provienen de sus plantillas. Los datos y estados son ficticios; los botones de operación se simulan en memoria.</p><p>Origen: <code>interface/web/vm/templates/openvz_template_edit.htm</code></p></details>
+</main></div><footer id="footer">powered by ISPConfig · Vista HTML sin conexión · <a href="../LEEME.html">Instrucciones y alcance</a> · <button type="button" id="demo-reset">Restablecer esta vista</button></footer>
+</div></div></div><div id="demo-toast" role="status" aria-live="polite" hidden></div>
+<dialog id="demo-dialog" aria-labelledby="demo-dialog-title"><h2 id="demo-dialog-title">Eliminar registro ficticio</h2><p>El registro se ocultará de esta vista hasta recargar la página.</p><div><button type="button" class="btn btn-default" data-dialog="cancel">Cancelar</button> <button type="button" class="btn btn-danger" data-dialog="confirm">Eliminar de la demo</button></div></dialog>
+<script src="../assets/catalog.js"></script><script src="../assets/demo.js"></script></body></html>

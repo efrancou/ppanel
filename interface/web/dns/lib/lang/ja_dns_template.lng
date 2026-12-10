@@ -1,0 +1,10 @@
+<?php
+$wb['name_txt'] = '名前';
+$wb['fields_txt'] = 'フィールド';
+$wb['template_txt'] = 'テンプレート';
+$wb['visible_txt'] = '公開する';
+$wb['placeholder_txt'] = 'Placeholder';
+$wb['template_error_lines'] = 'The template contains invalid lines (unknown section, unknown setting or record with less than 5 columns): %s';
+$wb['name_error_empty'] = '名前を入力してください。';
+$wb['dkim_domain_error'] = 'The field DKIM requires the field Domain.';
+?>

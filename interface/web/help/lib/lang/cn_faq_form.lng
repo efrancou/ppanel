@@ -1,0 +1,9 @@
+<?php
+$wb['faq_faq_txt'] = '常见问题';
+$wb['faq_question_txt'] = '问题';
+$wb['faq_answer_txt'] = '答案';
+$wb['faq_section_txt'] = '章节';
+$wb['recipient_id_is_not_integer'] = 'Invalid section.';
+$wb['subject_is_empty'] = 'The question can not be empty.';
+$wb['message_is_empty'] = 'The answer can not be empty.';
+?>

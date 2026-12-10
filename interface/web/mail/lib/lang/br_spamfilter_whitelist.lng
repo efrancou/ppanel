@@ -1,0 +1,14 @@
+<?php
+$wb['server_id_txt'] = 'Servidor';
+$wb['wb_txt'] = 'Lista de permissões/bloqueio';
+$wb['rid_txt'] = 'Usário';
+$wb['email_txt'] = 'Email';
+$wb['priority_txt'] = 'Prioridade';
+$wb['active_txt'] = 'Ativo';
+$wb['limit_spamfilter_wblist_txt'] = 'O limite de registros na lista de permissões/bloqueio para esta conta foi alcançado.';
+$wb['10 - highest'] = '10 - alta';
+$wb['5 - medium'] = '5 - média';
+$wb['1 - lowest'] = '1 - baixa';
+$wb['no_spamfilter_user_perm'] = 'You have no permission for this spamfilter user.';
+$wb['email_error_invalid'] = 'Invalid email address.';
+$wb['email_error_notempty'] = 'Endereço de email está vazio.';

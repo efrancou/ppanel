@@ -1,0 +1,6 @@
+<?php
+$wb['description_txt'] = 'Περιγραφή';
+$wb['name_txt'] = 'Ομάδα';
+$wb['name_err'] = 'Η ομάδα πρέπει να έχει από 1 μέχρι 30 χαρακτήρες.';
+$wb['name_error_regex'] = 'Invalid group name: use 1 to 64 letters, digits, spaces, _, - and .';
+?>
